@@ -2,120 +2,397 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>SVI Country Profiles — Crossing</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<style>
-
-body{
-margin:0;
-background:#05070f;
-color:#e8ecf1;
-font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;
-}
-
-.container{
-max-width:900px;
-margin:auto;
-padding:80px 30px;
-}
-
-h1{
-font-size:36px;
-}
-
-.subtitle{
-opacity:0.85;
-margin-bottom:40px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:12px;
-}
-
-.country{
-padding:18px;
-border-radius:8px;
-background:#0f1623;
-border:1px solid rgba(255,255,255,0.08);
-}
-
-.country a{
-color:#4f8cff;
-text-decoration:none;
-}
-
-.footer{
-margin-top:100px;
-opacity:0.6;
-}
-
-</style>
+<title>Countries: facts and verified residence routes — Crossing</title>
+<meta name="description" content="Official languages, EU status, price level, homicide rate and official immigration portals for 32 destinations — with sources.">
+<link rel="canonical" href="https://crossing.express/countries">
+<meta property="og:title" content="Countries: facts and verified residence routes — Crossing">
+<meta property="og:description" content="Official languages, EU status, price level, homicide rate and official immigration portals for 32 destinations — with sources.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crossing.express/countries">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/common.js"></script>
 
 </head>
-
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/">Crossing</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/routes">Routes</a>
+        <a href="/countries" aria-current="page">Countries</a>
+        <a href="/how-it-works">How it works</a>
+        <a href="/case" data-if-case class="hidden">My cases</a>
+        <a class="btn" href="/start">Start your case</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
 
-<div class="container">
-
-<h1>SVI Country Profiles</h1>
-
-<p class="subtitle">
-Analytical profiles of key mobility jurisdictions within the SRIM framework.
-</p>
-
-<div class="grid">
-
-<div class="country"><a href="/country-portugal.html">Portugal</a></div>
-<div class="country"><a href="/country-spain.html">Spain</a></div>
-<div class="country"><a href="/country-france.html">France</a></div>
-<div class="country"><a href="/country-italy.html">Italy</a></div>
-<div class="country"><a href="/country-germany.html">Germany</a></div>
-<div class="country"><a href="/country-netherlands.html">Netherlands</a></div>
-
-<div class="country"><a href="/country-switzerland.html">Switzerland</a></div>
-<div class="country"><a href="/country-austria.html">Austria</a></div>
-<div class="country"><a href="/country-greece.html">Greece</a></div>
-<div class="country"><a href="/country-cyprus.html">Cyprus</a></div>
-<div class="country"><a href="/country-malta.html">Malta</a></div>
-
-<div class="country"><a href="/country-uae.html">United Arab Emirates</a></div>
-<div class="country"><a href="/country-qatar.html">Qatar</a></div>
-
-<div class="country"><a href="/country-singapore.html">Singapore</a></div>
-<div class="country"><a href="/country-japan.html">Japan</a></div>
-<div class="country"><a href="/country-south-korea.html">South Korea</a></div>
-
-<div class="country"><a href="/country-thailand.html">Thailand</a></div>
-<div class="country"><a href="/country-vietnam.html">Vietnam</a></div>
-<div class="country"><a href="/country-malaysia.html">Malaysia</a></div>
-<div class="country"><a href="/country-indonesia.html">Indonesia</a></div>
-
-<div class="country"><a href="/country-united-states.html">United States</a></div>
-<div class="country"><a href="/country-canada.html">Canada</a></div>
-<div class="country"><a href="/country-mexico.html">Mexico</a></div>
-
-<div class="country"><a href="/country-chile.html">Chile</a></div>
-<div class="country"><a href="/country-brazil.html">Brazil</a></div>
-<div class="country"><a href="/country-argentina.html">Argentina</a></div>
-
-<div class="country"><a href="/country-costa-rica.html">Costa Rica</a></div>
-<div class="country"><a href="/country-panama.html">Panama</a></div>
-<div class="country"><a href="/country-uruguay.html">Uruguay</a></div>
-
-<div class="country"><a href="/country-australia.html">Australia</a></div>
-<div class="country"><a href="/country-new-zealand.html">New Zealand</a></div>
-
+<div class="wrap">
+  <div class="read">
+    <h1>Countries</h1>
+    <p class="lead">Basic, sourced facts for 32 common destinations — and which ones have a residence route verified by Crossing.</p>
+    <p>We do not rank countries with a single score: what makes a country right depends on your situation. <a href="/start">Start your case</a> to see which countries fit you and where you can legally go.</p>
+  </div>
+  <section style="margin-top:32px">
+    <div class="table-wrap"><table>
+      <thead><tr><th>Country</th><th>Crossing routes</th><th>EU</th><th>Official languages</th><th>Climate</th><th>Price level<br><span class="muted">USA = 100</span></th><th>Homicides<br><span class="muted">per 100k</span></th><th>Immigration</th></tr></thead>
+      <tbody><tr>
+  <td><strong>Spain</strong></td>
+  <td><a href="/routes/spain-digital-nomad">1 verified route</a></td>
+  <td>EU</td>
+  <td>Spanish</td>
+  <td>warm</td>
+  <td class="num">65 <span class="muted small">(2025)</span></td>
+  <td class="num">0.7 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.inclusion.gob.es/web/unidadgrandesempresas/teletrabajadores" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Portugal</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>Portuguese</td>
+  <td>warm</td>
+  <td class="num">60 <span class="muted small">(2025)</span></td>
+  <td class="num">0.7 <span class="muted small">(2022)</span></td>
+  <td><a href="https://aima.gov.pt" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Germany</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>German</td>
+  <td>temperate</td>
+  <td class="num">80 <span class="muted small">(2025)</span></td>
+  <td class="num">0.9 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.make-it-in-germany.com/en/" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Netherlands</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>Dutch</td>
+  <td>temperate</td>
+  <td class="num">84 <span class="muted small">(2025)</span></td>
+  <td class="num">0.7 <span class="muted small">(2023)</span></td>
+  <td><a href="https://ind.nl/en" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>France</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>French</td>
+  <td>temperate / warm</td>
+  <td class="num">77 <span class="muted small">(2025)</span></td>
+  <td class="num">1.3 <span class="muted small">(2023)</span></td>
+  <td><a href="https://france-visas.gouv.fr" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Italy</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>Italian</td>
+  <td>warm / temperate</td>
+  <td class="num">69 <span class="muted small">(2025)</span></td>
+  <td class="num">0.6 <span class="muted small">(2023)</span></td>
+  <td><a href="https://vistoperitalia.esteri.it" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Greece</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>Greek</td>
+  <td>warm</td>
+  <td class="num">60 <span class="muted small">(2025)</span></td>
+  <td class="num">0.8 <span class="muted small">(2023)</span></td>
+  <td><a href="https://migration.gov.gr/en/" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Cyprus</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>Greek, Turkish</td>
+  <td>warm</td>
+  <td class="num">65 <span class="muted small">(2025)</span></td>
+  <td class="num">0.8 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.gov.cy/moi/" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Malta</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>Maltese, English</td>
+  <td>warm</td>
+  <td class="num">66 <span class="muted small">(2025)</span></td>
+  <td class="num">0.6 <span class="muted small">(2023)</span></td>
+  <td><a href="https://identita.gov.mt" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Croatia</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>Croatian</td>
+  <td>warm / temperate</td>
+  <td class="num">53 <span class="muted small">(2025)</span></td>
+  <td class="num">0.7 <span class="muted small">(2023)</span></td>
+  <td><span class="muted">—</span></td>
+</tr>
+<tr>
+  <td><strong>Estonia</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>Estonian</td>
+  <td>cold</td>
+  <td class="num">66 <span class="muted small">(2025)</span></td>
+  <td class="num">1.5 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.politsei.ee/en" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Ireland</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>EU</td>
+  <td>English, Irish</td>
+  <td>temperate</td>
+  <td class="num">85 <span class="muted small">(2025)</span></td>
+  <td class="num">0.7 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.irishimmigration.ie" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>United Kingdom</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>English</td>
+  <td>temperate</td>
+  <td class="num">89 <span class="muted small">(2025)</span></td>
+  <td class="num">1.1 <span class="muted small">(2021)</span></td>
+  <td><a href="https://www.gov.uk/browse/visas-immigration" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Switzerland</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>Schengen, not EU</td>
+  <td>German, French, Italian</td>
+  <td>temperate / cold</td>
+  <td class="num">112 <span class="muted small">(2025)</span></td>
+  <td class="num">0.6 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.sem.admin.ch/en" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Canada</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>English, French</td>
+  <td>cold / temperate</td>
+  <td class="num">83 <span class="muted small">(2025)</span></td>
+  <td class="num">2.0 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.canada.ca/en/immigration-refugees-citizenship.html" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>United States</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>English</td>
+  <td>temperate / warm</td>
+  <td class="num">100 <span class="muted small">(2025)</span></td>
+  <td class="num">5.8 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.uscis.gov" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Mexico</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Spanish</td>
+  <td>warm</td>
+  <td class="num">54 <span class="muted small">(2025)</span></td>
+  <td class="num">24.9 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.gob.mx/inm" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Argentina</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Spanish</td>
+  <td>temperate / warm</td>
+  <td class="num">46 <span class="muted small">(2025)</span></td>
+  <td class="num">4.5 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.argentina.gob.ar/interior/migraciones" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Uruguay</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Spanish</td>
+  <td>temperate</td>
+  <td class="num">66 <span class="muted small">(2025)</span></td>
+  <td class="num">11.3 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.gub.uy/ministerio-relaciones-exteriores/" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Costa Rica</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Spanish</td>
+  <td>tropical</td>
+  <td class="num">59 <span class="muted small">(2025)</span></td>
+  <td class="num">17.8 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.migracion.go.cr" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>United Arab Emirates</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Arabic</td>
+  <td>hot</td>
+  <td class="num">63 <span class="muted small">(2025)</span></td>
+  <td class="num">0.7 <span class="muted small">(2022)</span></td>
+  <td><a href="https://icp.gov.ae/en/" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Georgia</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Georgian</td>
+  <td>temperate / warm</td>
+  <td class="num">34 <span class="muted small">(2025)</span></td>
+  <td class="num">2.0 <span class="muted small">(2019)</span></td>
+  <td><a href="https://sda.gov.ge/?lang=en" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Serbia</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Serbian</td>
+  <td>temperate</td>
+  <td class="num">45 <span class="muted small">(2025)</span></td>
+  <td class="num">1.3 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.mfa.gov.rs/en/citizens/travel-serbia/visa-regime" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Montenegro</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Serbian</td>
+  <td>warm / temperate</td>
+  <td class="num">42 <span class="muted small">(2025)</span></td>
+  <td class="num">0.8 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.gov.me/en/mup" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Türkiye</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Turkish</td>
+  <td>warm / temperate</td>
+  <td class="num">41 <span class="muted small">(2025)</span></td>
+  <td class="num">3.2 <span class="muted small">(2023)</span></td>
+  <td><a href="https://en.goc.gov.tr" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Thailand</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Thai</td>
+  <td>tropical</td>
+  <td class="num">31 <span class="muted small">(2025)</span></td>
+  <td class="num"><span class="muted">no data</span></td>
+  <td><a href="https://www.immigration.go.th" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Malaysia</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Malay</td>
+  <td>tropical</td>
+  <td class="num">32 <span class="muted small">(2025)</span></td>
+  <td class="num">0.7 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.imi.gov.my" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Indonesia</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Indonesian</td>
+  <td>tropical</td>
+  <td class="num">29 <span class="muted small">(2025)</span></td>
+  <td class="num">0.3 <span class="muted small">(2022)</span></td>
+  <td><a href="https://www.imigrasi.go.id" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Japan</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>Japanese</td>
+  <td>temperate</td>
+  <td class="num">65 <span class="muted small">(2025)</span></td>
+  <td class="num">0.2 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.isa.go.jp/en/" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Singapore</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>English, Malay, Chinese, Tamil</td>
+  <td>tropical</td>
+  <td class="num">61 <span class="muted small">(2025)</span></td>
+  <td class="num">0.1 <span class="muted small">(2023)</span></td>
+  <td><a href="https://www.ica.gov.sg" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>Australia</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>English</td>
+  <td>warm / temperate</td>
+  <td class="num">90 <span class="muted small">(2025)</span></td>
+  <td class="num">0.8 <span class="muted small">(2023)</span></td>
+  <td><a href="https://immi.homeaffairs.gov.au" rel="noopener" target="_blank">Official site</a></td>
+</tr>
+<tr>
+  <td><strong>New Zealand</strong></td>
+  <td><span class="muted">Not yet verified</span></td>
+  <td>—</td>
+  <td>English</td>
+  <td>temperate</td>
+  <td class="num">86 <span class="muted small">(2025)</span></td>
+  <td class="num">1.5 <span class="muted small">(2022)</span></td>
+  <td><a href="https://www.immigration.govt.nz" rel="noopener" target="_blank">Official site</a></td>
+</tr></tbody>
+    </table></div>
+  </section>
+  <section class="read">
+    <h2>About these numbers</h2>
+    <ul class="plain">
+      <li><strong>Price level</strong> compares general prices with the United States (= 100), using the World Bank's purchasing power parity conversion factor divided by the market exchange rate. It is an economy-wide measure, not the cost of rent in a particular city. <a href="https://data.worldbank.org/indicator/PA.NUS.PPP" rel="noopener" target="_blank">Source</a>.</li>
+      <li><strong>Homicides</strong> are intentional homicides per 100,000 people (UNODC, via the World Bank), latest year available. It is one objective safety indicator, not a full picture. <a href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5" rel="noopener" target="_blank">Source</a>.</li>
+      <li><strong>Climate</strong> is a broad description of where most people live.</li>
+      <li><strong>Immigration</strong> links to the official government portal. For countries marked "Not yet verified", Crossing has not checked the legal routes — do not rely on this site for them.</li>
+    </ul>
+    <p class="small muted">Data fetched 26 December 2026.</p>
+  </section>
 </div>
-
-<div class="footer">
-Crossing — Strategic Navigation Laboratory<br>
-<a href="/">Return to Home</a>
-</div>
-
-</div>
-
+</main>
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p><strong>Crossing</strong> — plan your move abroad, step by step.</p>
+      <p class="small">Information, not legal advice. Automated results are preliminary until a qualified lawyer reviews them.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="/how-it-works">How it works</a></li>
+        <li><a href="/how-it-works#pricing">Pricing</a></li>
+        <li><a href="/privacy">Privacy</a></li>
+        <li><a href="/terms">Terms</a></li>
+        <li><a href="mailto:hello@crossing.express">hello@crossing.express</a></li>
+      </ul>
+      <p class="small" style="margin-top:12px">Registered agent <a href="https://aiagentid.org/registry/v1/00000000000004.html" rel="noopener">aiid:00000000000004</a></p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

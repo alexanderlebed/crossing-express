@@ -1,20 +1,32 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/advisor(.html)?", "destination": "/start", "permanent": true },
+    { "source": "/svi-scan(.html)?", "destination": "/start", "permanent": true },
+    { "source": "/assistant(.html)?", "destination": "/start", "permanent": true },
+    { "source": "/svi-tool(.html)?", "destination": "/start", "permanent": true },
+    { "source": "/(svi-ranking|svi-map|svi-explorer|svi-observatory|svi-compare|svi-spain|svi-crisis-monitor|sovereign-index|country|country-router|country-template|dashboard|mobility-dashboard)(.html)?", "destination": "/countries", "permanent": true },
+    { "source": "/country-:name.html", "destination": "/countries", "permanent": true },
+    { "source": "/(svi|methodology|conceptual-framework|srim-core-vectors|srim-diagram|srim-document-system|doctrine|principles|charter|council|institute|identity|origin|research|paper-01)(.html)?", "destination": "/how-it-works#method", "permanent": true },
+    { "source": "/(purchase|report|sovereign|lab|portal)(.html)?", "destination": "/how-it-works#pricing", "permanent": true },
+    { "source": "/about(.html)?", "destination": "/how-it-works", "permanent": true },
+    { "source": "/api/:path*", "destination": "/", "permanent": false }
+  ],
   "headers": [
     {
       "source": "/(.*)",
       "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "no-store, no-cache, must-revalidate"
-        }
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://aiagentid.org; frame-ancestors 'none'; base-uri 'self'; form-action 'self'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
+        { "key": "X-Frame-Options", "value": "DENY" }
       ]
-    }
-  ],
-
-  "rewrites": [
+    },
     {
-      "source": "/country-:name.html",
-      "destination": "/country.html?c=:name"
+      "source": "/assets/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, must-revalidate" }]
     }
   ]
 }

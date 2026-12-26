@@ -1,0 +1,230 @@
+<!--
+title: Start your case
+description: Answer a few questions about your situation to get your personal relocation case: suitable countries, your legal route, documents and a step-by-step plan.
+scripts: /assets/js/ui-start.js
+-->
+<div class="wrap read">
+  <h1>Your situation</h1>
+  <p class="muted">Five short steps. Answers are saved in this browser as you go. If you are unsure, choose "Not sure" — we will list it as something to check.</p>
+
+  <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="small muted" id="step-label" aria-live="polite"></p>
+
+  <form id="intake" novalidate>
+    <!-- Step 1 -->
+    <div class="form-step" data-step="1" data-title="About you">
+      <h2>About you</h2>
+      <div class="field">
+        <label for="cit1">Citizenship</label>
+        <select id="cit1" name="cit1" required></select>
+        <div class="error hidden" data-err="cit1">Please choose your citizenship.</div>
+      </div>
+      <div class="field">
+        <label for="cit2">Second citizenship <span class="muted">(optional)</span></label>
+        <select id="cit2" name="cit2"></select>
+      </div>
+      <div class="field">
+        <label for="age">Age</label>
+        <input id="age" name="age" type="number" inputmode="numeric" min="0" max="120" style="max-width:120px">
+      </div>
+      <div class="field">
+        <label for="residence">Country where you live now</label>
+        <select id="residence" name="residence" required></select>
+        <div class="error hidden" data-err="residence">Please choose where you live now.</div>
+      </div>
+      <fieldset>
+        <legend>Your status there</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="residenceStatus" value="citizen"> Citizen</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="permanent"> Permanent resident</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="temporary"> Temporary residence permit</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="visitor"> Visitor / tourist stay <small>Visa-free or with a short-stay visa that has not expired</small></label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="irregular"> No valid status <small>For example an expired visa or stay</small></label>
+        </div>
+      </fieldset>
+      <div class="field hidden" id="permit-type-field">
+        <label for="permitType">Type of permit</label>
+        <select id="permitType" name="permitType">
+          <option value="">Choose…</option>
+          <option value="work">Work permit</option>
+          <option value="study">Student</option>
+          <option value="non_lucrative">Non-lucrative residence (no work allowed)</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step" data-step="2" data-title="Work and income">
+      <h2>Work and income</h2>
+      <fieldset>
+        <legend>How do you earn your income?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="work" value="remote_employee"> Employee, working remotely</label>
+          <label class="choice"><input type="radio" name="work" value="remote_freelancer"> Freelancer or contractor, working remotely</label>
+          <label class="choice"><input type="radio" name="work" value="business_owner"> I own a company and work for it remotely</label>
+          <label class="choice"><input type="radio" name="work" value="local_employee"> Employee at a local workplace</label>
+          <label class="choice"><input type="radio" name="work" value="retired"> Retired, pension or passive income</label>
+          <label class="choice"><input type="radio" name="work" value="student"> Student</label>
+          <label class="choice"><input type="radio" name="work" value="not_working"> Not working at the moment</label>
+        </div>
+      </fieldset>
+
+      <div data-show="remote_employee business_owner" class="hidden">
+        <fieldset>
+          <legend>Where is your employer (or your company) located?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="employerLocation" value="abroad"> Outside Spain</label>
+            <label class="choice"><input type="radio" name="employerLocation" value="spain"> In Spain</label>
+            <label class="choice"><input type="radio" name="employerLocation" value="unknown"> Not sure</label>
+          </div>
+        </fieldset>
+      </div>
+      <div data-show="business_owner" class="hidden">
+        <fieldset>
+          <legend>Do you own 100% of the company?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="owns100" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" name="owns100" value="no"> No</label>
+          </div>
+        </fieldset>
+      </div>
+      <div data-show="remote_freelancer" class="hidden">
+        <div class="field">
+          <label for="spanishShare">Share of your work for Spanish companies (%)</label>
+          <p class="hint">Enter 0 if none.</p>
+          <input id="spanishShare" name="spanishShare" type="number" inputmode="numeric" min="0" max="100" style="max-width:120px">
+        </div>
+      </div>
+      <div data-show="remote_employee remote_freelancer business_owner" class="hidden">
+        <div class="field">
+          <label for="relationshipMonths">Months working with your current employer or clients</label>
+          <input id="relationshipMonths" name="relationshipMonths" type="number" inputmode="numeric" min="0" max="600" style="max-width:120px">
+        </div>
+        <fieldset>
+          <legend>Has your employer or main client company operated for at least 1 year?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="companyAge" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" name="companyAge" value="no"> No</label>
+            <label class="choice"><input type="radio" name="companyAge" value="unknown"> Not sure</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field">
+          <label for="income">Gross monthly income from work (€)</label>
+          <p class="hint">Before tax. Convert from your currency.</p>
+          <input id="income" name="income" type="number" inputmode="numeric" min="0" step="50">
+        </div>
+        <div class="field">
+          <label for="savings">Savings and liquid assets (€)</label>
+          <p class="hint">Optional.</p>
+          <input id="savings" name="savings" type="number" inputmode="numeric" min="0" step="500">
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="form-step" data-step="3" data-title="Background">
+      <h2>Background</h2>
+      <fieldset>
+        <legend>Education and experience</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="qualification" value="degree"> University degree, vocational or business school qualification</label>
+          <label class="choice"><input type="radio" name="qualification" value="experience"> No degree, but at least 3 years of professional experience</label>
+          <label class="choice"><input type="radio" name="qualification" value="neither"> Neither</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Is your profession regulated? <small class="muted">(e.g. doctor, lawyer, architect, engineer)</small></legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="regulatedProfession" value="no"> No</label>
+          <label class="choice"><input type="radio" name="regulatedProfession" value="yes"> Yes</label>
+          <label class="choice"><input type="radio" name="regulatedProfession" value="unknown"> Not sure</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Do you have a criminal record in any country where you lived in the last 5 years?</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="criminal" value="none"> No</label>
+          <label class="choice"><input type="radio" name="criminal" value="yes"> Yes</label>
+          <label class="choice"><input type="radio" name="criminal" value="unsure"> Not sure</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Were you a tax resident of Spain in any of the last 5 years?</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="no"> No</label>
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="yes"> Yes</label>
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="unknown"> Not sure</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="form-step" data-step="4" data-title="Family">
+      <h2>Who is moving with you?</h2>
+      <fieldset>
+        <legend>Spouse or partner</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="partner" value="no"> No</label>
+          <label class="choice"><input type="radio" name="partner" value="yes"> Yes</label>
+        </div>
+      </fieldset>
+      <div class="inline-fields">
+        <div class="field">
+          <label for="children">Children</label>
+          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" value="0" style="max-width:120px">
+        </div>
+        <div class="field">
+          <label for="parents">Dependent parents</label>
+          <input id="parents" name="parents" type="number" inputmode="numeric" min="0" max="4" value="0" style="max-width:120px">
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="form-step" data-step="5" data-title="What matters to you">
+      <h2>What matters to you</h2>
+      <fieldset>
+        <legend>Languages you speak well enough to live in</legend>
+        <div class="choices inline" id="languages"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Climate</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="climate" value="warm"> Warm</label>
+          <label class="choice"><input type="radio" name="climate" value="mild"> Mild</label>
+          <label class="choice"><input type="radio" name="climate" value="cold"> Cool or cold</label>
+          <label class="choice"><input type="radio" name="climate" value="any"> No preference</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Important to you</legend>
+        <div class="choices">
+          <label class="choice"><input type="checkbox" name="pr_safety"> Safety</label>
+          <label class="choice"><input type="checkbox" name="pr_cost"> Lower cost of living</label>
+          <label class="choice"><input type="checkbox" name="pr_eu"> Living in the European Union</label>
+          <label class="choice"><input type="checkbox" name="pr_english"> English as an official language</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>When do you want to move?</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="timeline" value="0-3"> Within 3 months</label>
+          <label class="choice"><input type="radio" name="timeline" value="3-6"> 3–6 months</label>
+          <label class="choice"><input type="radio" name="timeline" value="6-12"> 6–12 months</label>
+          <label class="choice"><input type="radio" name="timeline" value="12+"> Later</label>
+        </div>
+      </fieldset>
+      <p class="small muted">By continuing you confirm you understand the result is automated, preliminary information — not legal advice. See <a href="/terms">terms</a>.</p>
+    </div>
+
+    <div class="step-nav">
+      <button type="button" class="btn ghost" id="back">Back</button>
+      <button type="button" class="btn" id="next">Next</button>
+      <button type="submit" class="btn hidden" id="finish">See my results</button>
+    </div>
+  </form>
+</div>
