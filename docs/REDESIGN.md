@@ -3,7 +3,7 @@
 Date: 27 December 2026. The previous version is preserved:
 - tag `legacy-2026-03-05`
 - branch `main`, which is unchanged
-- folder `archive/legacy-site/` in this branch
+- git history only (the archive folder was deleted on 2026-12-27 at the owner's request)
 
 Nothing has been published to production.
 
@@ -42,7 +42,7 @@ One scenario: **"I want to move. Where, how, and what exactly do I do?"**
 
 ### What was removed, changed and added
 
-- **Removed (moved to `archive/legacy-site/`):**
+- **Removed (code kept only in git history):**
   - SVI pages: index, map, ranking, explorer, observatory, compare, crisis monitor, tool, scan
   - dashboards
   - SRIM pages: core, diagram, document system, methodology

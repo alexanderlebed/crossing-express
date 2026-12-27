@@ -7,4 +7,4 @@ Plan a move abroad: countries that fit you, the legal route you may qualify for,
 
 Static site, no server, no accounts. Cases are stored in the user's browser.
 See `docs/REDESIGN.md` for the product, decisions, tests and launch checklist.
-The previous site is preserved in `archive/legacy-site/` and tag `legacy-2026-03-05`.
+The previous site was removed; its code remains only in git history (tag `legacy-2026-03-05`, commit 58b744a).
