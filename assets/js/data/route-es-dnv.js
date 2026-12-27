@@ -325,7 +325,7 @@ export const ROUTE = {
       notes: [
         "Only possible while you are in Spain legally. Filing extends your current legal stay until a decision is made.",
         "Filing is online, with a digital certificate, on the Ministry's electronic office (form MI-T; MI-F for family members) — by you or by a representative with their own digital certificate.",
-        "Renewal: apply within 60 days before expiry; an application filed up to 90 days after expiry is still accepted, but a fine may apply.",
+        "Renewal: apply within the 60 calendar days before expiry; an application filed up to 90 days after expiry is still accepted, but a fine may apply.",
         "After approval you must register with Social Security; if you do not, the permit can be terminated. Permits longer than 6 months require a foreigner identity card (TIE).",
       ],
       sources: ["law", "filing", "faq", "procedure"],
@@ -353,7 +353,7 @@ export const ROUTE = {
     freelancer: [
       { id: "client-contracts", title: "Commercial contracts with foreign clients covering at least the last 3 months, and the terms for working remotely", sources: ["law", "docsMain"] },
       { id: "spanish-share", title: "Evidence that work for Spanish companies (if any) is at most 20% of your activity", sources: ["law", "faq"] },
-      { id: "ss-freelancer", title: "Plan to register in the Spanish self-employed scheme (RETA) — mandatory for freelancers", sources: ["faq"] },
+      { id: "ss-freelancer", title: "Commitment to register in the Spanish self-employed scheme (RETA) — mandatory for freelancers", sources: ["faq"] },
     ],
     owner: [
       { id: "ownership", title: "Proof that you are the sole owner or have effective control of the company (relationship length is then assumed)", sources: ["docsMain"] },

@@ -20,9 +20,20 @@ export const locale = () => LOCALE;
 export const href = (p, l = LOCALE) => (l === DEFAULT_LOCALE ? p : p === "/" ? `/${l}` : `/${l}${p}`);
 export const hasCatalog = (l) => l === DEFAULT_LOCALE || !!CATALOGS[l];
 
+// Plural forms: "{m} {m|one=month|other=months}" picks the form for the number in params.m
+// using the language's own plural rules (Russian: one / few / many / other).
+function plural(n, forms) {
+  const map = Object.fromEntries(forms.split("|").map((f) => { const i = f.indexOf("="); return [f.slice(0, i).trim(), f.slice(i + 1)]; }));
+  let cat = "other";
+  try { cat = new Intl.PluralRules(intl()).select(Number(n)); } catch {}
+  return map[cat] ?? map.other ?? "";
+}
+
 export function t(id, en, params = {}) {
   const tpl = (CATALOGS[LOCALE] && CATALOGS[LOCALE][id]) ?? en;
-  return String(tpl).replace(/\{(\w+)\}/g, (_, k) => (params[k] == null ? "" : String(params[k])));
+  return String(tpl)
+    .replace(/\{(\w+)\|([^{}]+)\}/g, (_, k, forms) => (params[k] == null ? "" : plural(params[k], forms)))
+    .replace(/\{(\w+)\}/g, (_, k) => (params[k] == null ? "" : String(params[k])));
 }
 
 export const eur = (n) => {

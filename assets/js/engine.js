@@ -234,8 +234,8 @@ export function evaluateSpainDNV(raw, today = new Date()) {
     // Relationship length
     if (work === "business_owner" && p.owns100 === "yes") set("relationship", "met", t("dnv.rel.owner", "You are the sole owner or control the company, so the relationship length is assumed."));
     else if (p.relationshipMonths == null) set("relationship", "unknown", t("dnv.rel.missing", "Length of the working relationship not provided."), t("q.relationship", "How many months have you worked with your current employer or clients?"));
-    else if (p.relationshipMonths >= 3) set("relationship", "met", t("dnv.rel.ok", "{m} months with your employer or clients (minimum 3).", { m: p.relationshipMonths }));
-    else set("relationship", "not_met", t("dnv.rel.short", "{m} months with your employer or clients — at least 3 are required before applying.", { m: p.relationshipMonths }));
+    else if (p.relationshipMonths >= 3) set("relationship", "met", t("dnv.rel.ok", "{m} {m|one=month|other=months} with your employer or clients (minimum 3).", { m: p.relationshipMonths }));
+    else set("relationship", "not_met", t("dnv.rel.short", "{m} {m|one=month|other=months} with your employer or clients — at least 3 are required before applying.", { m: p.relationshipMonths }));
 
     // Company age
     if (p.companyAge === "yes") set("company-age", "met", t("dnv.co.ok", "The company has operated for at least 1 year."));
@@ -289,7 +289,7 @@ export function evaluateSpainDNV(raw, today = new Date()) {
         t("q.savings", "Will my savings be accepted to cover the income shortfall?"));
     } else if (sav > 0) {
       const covered = Math.floor(sav / (target - inc));
-      set("income", "unknown", t("dnv.inc.partial", "{inc} per month is below {target}. Your savings ({sav}) cover the gap for about {c} months; the maximum validity is {period}. You may be able to request a shorter validity — a lawyer must confirm.", { inc: eur(inc), target: targetLabel, sav: eur(sav), c: covered, period }),
+      set("income", "unknown", t("dnv.inc.partial", "{inc} per month is below {target}. Your savings ({sav}) cover the gap for about {c} {c|one=month|other=months}; the maximum validity is {period}. You may be able to request a shorter validity — a lawyer must confirm.", { inc: eur(inc), target: targetLabel, sav: eur(sav), c: covered, period }),
         t("q.savingsShorter", "Can I request a shorter validity that my savings cover, and how is it assessed?"));
     } else {
       set("income", "not_met", t("dnv.inc.short", "{inc} per month is below the minimum of {target} for your household, and you have no savings to cover the gap.", { inc: eur(inc), target: targetLabel }));

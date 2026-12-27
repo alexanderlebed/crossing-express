@@ -15,8 +15,14 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://crossing.express/es/start">
+<meta property="og:image" content="https://crossing.express/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crossing">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbfaf7">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/common.js"></script>
 <script type="module" src="/assets/js/ui-start.js"></script>
@@ -25,7 +31,7 @@
 <a class="skip" href="#main">Ir al contenido</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="/es"><img src="/assets/img/geese-150.webp" srcset="/assets/img/geese-150.webp 1x, /assets/img/geese-300.webp 2x" width="78" height="26" alt="">Crossing</a>
+    <a class="brand" href="/es"><img src="/assets/img/logo-1x.webp" srcset="/assets/img/logo-1x.webp 1x, /assets/img/logo-2x.webp 2x" width="59" height="44" alt="">Crossing</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menú</button>
     <nav class="nav" id="site-nav" aria-label="Main">
         <a href="/es/routes/spain-digital-nomad">Requisitos</a>
@@ -71,19 +77,19 @@
       <fieldset>
         <legend>Su situación en ese país</legend>
         <div class="choices">
-          <label class="choice"><input type="radio" name="residenceStatus" value="citizen"> Nacional</label>
-          <label class="choice"><input type="radio" name="residenceStatus" value="permanent"> Residente permanente</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="citizen"> Nacional de ese país</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="permanent"> Residente permanente o de larga duración</label>
           <label class="choice"><input type="radio" name="residenceStatus" value="temporary"> Autorización de residencia temporal</label>
           <label class="choice"><input type="radio" name="residenceStatus" value="visitor"> Estancia como visitante o turista <small>Sin visado o con un visado de corta duración que no ha caducado</small></label>
-          <label class="choice"><input type="radio" name="residenceStatus" value="irregular"> Sin situación regular vigente <small>Por ejemplo, un visado o una estancia caducados</small></label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="irregular"> En situación irregular <small>Por ejemplo, un visado o una estancia caducados</small></label>
         </div>
       </fieldset>
       <div class="field hidden" id="permit-type-field">
         <label for="permitType">Tipo de autorización</label>
         <select id="permitType" name="permitType">
           <option value="">Seleccione…</option>
-          <option value="work">Autorización de trabajo</option>
-          <option value="study">Estudiante</option>
+          <option value="work">Autorización de residencia y trabajo</option>
+          <option value="study">Estancia por estudios</option>
           <option value="non_lucrative">Residencia no lucrativa (sin autorización para trabajar)</option>
           <option value="other">Otra</option>
         </select>
@@ -97,7 +103,7 @@
         <legend>¿Cómo obtiene sus ingresos?</legend>
         <div class="choices">
           <label class="choice"><input type="radio" name="work" value="remote_employee"> Trabajador por cuenta ajena, en teletrabajo</label>
-          <label class="choice"><input type="radio" name="work" value="remote_freelancer"> Profesional autónomo o contratista, en teletrabajo</label>
+          <label class="choice"><input type="radio" name="work" value="remote_freelancer"> Trabajador por cuenta propia (autónomo o profesional independiente), en teletrabajo</label>
           <label class="choice"><input type="radio" name="work" value="business_owner"> Soy propietario de una empresa y trabajo para ella a distancia</label>
           <label class="choice"><input type="radio" name="work" value="local_employee"> Trabajador por cuenta ajena en un centro de trabajo presencial</label>
           <label class="choice"><input type="radio" name="work" value="retired"> Jubilado, pensión o rentas pasivas</label>
@@ -140,7 +146,7 @@
           <div class="error hidden" data-err="relationshipMonths"></div>
         </div>
         <fieldset>
-          <legend>¿Su empleador o la empresa cliente principal lleva al menos 1 año en actividad?</legend>
+          <legend>¿Su empleador o la empresa cliente principal lleva al menos 1 año de actividad?</legend>
           <div class="choices inline">
             <label class="choice"><input type="radio" name="companyAge" value="yes"> Sí</label>
             <label class="choice"><input type="radio" name="companyAge" value="no"> No</label>
@@ -156,7 +162,7 @@
           </div>
         </fieldset>
         <fieldset>
-          <legend><span data-show-label="remote_employee business_owner">¿Le facilitará su empleador una carta que le autorice a teletrabajar desde España y en la que conste su salario en euros?</span><span data-show-label="remote_freelancer">¿Le permiten sus contratos con clientes trabajar a distancia desde España?</span></legend>
+          <legend><span data-show-label="remote_employee business_owner">¿Le facilitará su empleador un documento de la empresa que le autorice a teletrabajar desde España y en el que conste su salario en euros?</span><span data-show-label="remote_freelancer">¿Le permiten sus contratos con clientes trabajar a distancia desde España?</span></legend>
           <div class="choices inline">
             <label class="choice"><input type="radio" name="remoteAllowed" value="yes"> Sí</label>
             <label class="choice"><input type="radio" name="remoteAllowed" value="no"> No</label>
@@ -271,8 +277,8 @@
         <legend>¿Cómo estará cubierta su Seguridad Social?</legend>
         <div class="choices">
           <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="employer"> Mi empleador (o mi empresa) se inscribirá en la Seguridad Social española</label>
-          <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="certificate"> Mantendré la cobertura de mi país de origen con un certificado conforme a un convenio con España</label>
-          <label class="choice" data-show="remote_freelancer"><input type="radio" name="socialSecurity" value="reta"> Me daré de alta en el régimen español de trabajadores autónomos (RETA)</label>
+          <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="certificate"> Mantendré la cobertura de mi país de origen con un certificado expedido en virtud de un convenio con España</label>
+          <label class="choice" data-show="remote_freelancer"><input type="radio" name="socialSecurity" value="reta"> Me daré de alta en el Régimen Especial de Trabajadores Autónomos (RETA)</label>
           <label class="choice"><input type="radio" name="socialSecurity" value="none"> Ninguna de estas opciones</label>
           <label class="choice"><input type="radio" name="socialSecurity" value="unsure"> No lo sé</label>
         </div>
@@ -298,7 +304,7 @@
 <footer class="site-footer">
   <div class="wrap cols">
     <div>
-      <p><strong>Crossing</strong> — su expediente para la autorización de residencia por teletrabajo de carácter internacional en España, requisito por requisito.</p>
+      <p><strong>Crossing</strong>: su expediente de residencia para teletrabajo de carácter internacional en España, requisito por requisito.</p>
       <p class="small">Información, no asesoramiento jurídico. Los resultados automáticos son preliminares hasta que los revise un abogado cualificado.</p>
       <p class="small">Solo la legislación oficial tiene fuerza jurídica. Los textos de Crossing, en cualquier idioma, la resumen y pueden no estar actualizados.</p>
     </div>

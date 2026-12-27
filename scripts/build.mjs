@@ -64,8 +64,14 @@ ${PAGE_LANGS(base).map((l) => `<link rel="alternate" hreflang="${l}" href="${SIT
 <meta property="og:type" content="website">
 <meta property="og:locale" content="${info.intl.replace("-", "_")}">
 <meta property="og:url" content="${SITE}${path}">
+<meta property="og:image" content="${SITE}/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Crossing">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#fbfaf7">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/common.js"></script>
 ${scripts.map((x) => `<script type="module" src="${x}"></script>`).join("\n")}
@@ -74,7 +80,7 @@ ${scripts.map((x) => `<script type="module" src="${x}"></script>`).join("\n")}
 <a class="skip" href="#main">${u.skip}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${P(lang, "/")}"><img src="/assets/img/geese-150.webp" srcset="/assets/img/geese-150.webp 1x, /assets/img/geese-300.webp 2x" width="78" height="26" alt="">Crossing</a>
+    <a class="brand" href="${P(lang, "/")}"><img src="/assets/img/logo-1x.webp" srcset="/assets/img/logo-1x.webp 1x, /assets/img/logo-2x.webp 2x" width="59" height="44" alt="">Crossing</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">${u.menu}</button>
     <nav class="nav" id="site-nav" aria-label="Main">
         ${nav}
