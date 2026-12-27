@@ -80,7 +80,7 @@ ${scripts.map((x) => `<script type="module" src="${x}"></script>`).join("\n")}
 <a class="skip" href="#main">${u.skip}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${P(lang, "/")}"><img src="/assets/img/logo-1x.webp" srcset="/assets/img/logo-1x.webp 1x, /assets/img/logo-2x.webp 2x" width="59" height="44" alt="">Crossing</a>
+    <a class="brand" href="${P(lang, "/")}"><img src="/assets/img/logo-1x.webp" srcset="/assets/img/logo-1x.webp 1x, /assets/img/logo-2x.webp 2x" width="51" height="44" alt="">Crossing</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">${u.menu}</button>
     <nav class="nav" id="site-nav" aria-label="Main">
         ${nav}
