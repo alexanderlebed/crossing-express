@@ -25,7 +25,7 @@ CSP allows `connect-src` only to `'self'` and `https://aiagentid.org`.
 {
   "schema": "crossing-handoff/1.0",
   "issuer": { "name": "Crossing", "aiid": "aiid:00000000000004", "url": "https://crossing.express" },
-  "recipient": { "aiid": "aiid:00000000000137", "did": "did:web:aiagentid.org:agent:137", "name": "…" },
+  "recipient": { "aiid": "aiid:00000000000137", "did": "did:web:aiagentid.org:agent:00000000000137", "name": "…" },
   "consent": { "given_at": "ISO-8601", "by": "case owner", "scope": ["case.profile","case.analysis","case.progress","case.review"], "purpose": "…" },
   "case": { "schema": "crossing-case/1.0", "id": "CX-…", "version": 2, "factsHash": "…", "profile": {…}, "progress": {…}, "review": {…} },
   "analysis": { "engine": "1.0.0", "routes": {…}, "plan": { "documents": [...], "steps": [...], "questions": [...] } },

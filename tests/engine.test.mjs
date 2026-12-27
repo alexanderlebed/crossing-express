@@ -1,7 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { analyse, evaluateSpainDNV, factsHash, accessFor } from "../assets/js/engine.js";
-import { incomeThresholds } from "../assets/js/data/route-es-dnv.js";
+import { incomeThresholds, smiFor } from "../assets/js/data/route-es-dnv.js";
+
+const MID_2026 = "2026-06-01", LATE_2026 = "2026-12-27", Y2027 = "2027-03-01";
 
 const base = {
   age: 34, citizenships: ["US"], residence: "US", residenceStatus: "citizen",
@@ -10,11 +12,20 @@ const base = {
   criminal: "none", languages: ["en"], climate: "warm", priorities: { safety: true, cost: true },
 };
 
-test("income thresholds follow 200% / +75% / +25% of SMI 2026 (1,221 €)", () => {
-  assert.equal(incomeThresholds(0).monthly14, 2442);
-  assert.equal(incomeThresholds(1).monthly14, 3358); // 2.75 × 1221
-  assert.equal(incomeThresholds(3).monthly14, 3968); // 3.25 × 1221 = 3968.25
-  assert.equal(incomeThresholds(0).monthly12, 2849);
+test("income thresholds follow 200% / +75% / +25% of the monthly SMI 2026 (1,221 €)", () => {
+  assert.equal(incomeThresholds(0, MID_2026).monthly, 2442);
+  assert.equal(incomeThresholds(1, MID_2026).monthly, 3358); // 2.75 × 1221
+  assert.equal(incomeThresholds(3, MID_2026).monthly, 3968); // 3.25 × 1221 = 3968.25
+  assert.equal(incomeThresholds(0, MID_2026).monthly12, 2849); // margin only
+  assert.equal(incomeThresholds(0, MID_2026).next, null);
+});
+
+test("SMI 2027 (RD 1013/2026, 1,286 €) applies from 1 January 2027 and is announced in advance", () => {
+  assert.equal(smiFor("2026-12-31").monthly, 1221);
+  assert.equal(smiFor("2027-01-01").monthly, 1286);
+  assert.equal(incomeThresholds(0, Y2027).monthly, 2572);
+  assert.equal(incomeThresholds(1, Y2027).monthly, 3537); // 2.75 × 1286 = 3536.5
+  assert.equal(incomeThresholds(0, LATE_2026).next.monthly, 2572);
 });
 
 test("US remote employee with sufficient income appears to qualify", () => {
@@ -35,19 +46,47 @@ test("EU citizen: permit not applicable, free movement instead", () => {
 });
 
 test("low income without savings is not eligible", () => {
-  const r = evaluateSpainDNV({ ...base, income: 1800, savings: 0 });
+  const r = evaluateSpainDNV({ ...base, income: 1800, savings: 0 }, MID_2026);
   assert.equal(r.status, "not_eligible");
   assert.ok(r.obstacles.some((o) => o.id === "income"));
 });
 
-test("income between 14- and 12-payment figures needs confirmation", () => {
-  const r = evaluateSpainDNV({ ...base, income: 2600 });
+test("income above the monthly threshold meets it; annual ÷ 12 is only a margin", () => {
+  const r = evaluateSpainDNV({ ...base, income: 2600 }, MID_2026);
+  assert.equal(r.status, "likely");
+  assert.match(r.checks.find((c) => c.id === "income").note, /margin/);
+});
+
+test("income between this year's and next year's threshold needs confirmation near the switch", () => {
+  const r = evaluateSpainDNV({ ...base, income: 2500 }, LATE_2026);
   assert.equal(r.status, "possible");
+  assert.equal(evaluateSpainDNV({ ...base, income: 2500, savings: 0 }, Y2027).status, "not_eligible");
+});
+
+test("savings must cover the gap for the whole validity: 12 months by visa, 36 from Spain", () => {
+  const p = { ...base, income: 2000, savings: 6000 }; // gap 442 × 12 = 5,304
+  assert.equal(evaluateSpainDNV(p, MID_2026).status, "possible");
+  const inSpain = { ...p, residence: "ES", residenceStatus: "visitor" }; // 442 × 36 = 15,912
+  assert.equal(evaluateSpainDNV(inSpain, MID_2026).status, "not_eligible");
+  assert.equal(evaluateSpainDNV({ ...base, income: 0, savings: 500000 }, MID_2026).status, "not_eligible");
+});
+
+test("EU or Spanish family links and student switching become lawyer questions", () => {
+  const eu = evaluateSpainDNV({ ...base, partner: true, familyEU: "eu", income: 5000 }, MID_2026);
+  assert.equal(eu.status, "possible");
+  assert.ok(eu.missing.some((m) => m.id === "eu-family"));
+  const st = evaluateSpainDNV({ ...base, residence: "ES", residenceStatus: "temporary", permitType: "study" }, MID_2026);
+  assert.ok(st.missing.some((m) => m.id === "switch"));
+});
+
+test("adding the optional familyEU field does not change hashes of older cases", () => {
+  assert.equal(factsHash(base), factsHash({ ...base, familyEU: null }));
+  assert.notEqual(factsHash(base), factsHash({ ...base, familyEU: "eu" }));
 });
 
 test("family raises the threshold", () => {
-  const single = evaluateSpainDNV({ ...base, income: 3000 });
-  const family = evaluateSpainDNV({ ...base, income: 3000, partner: true, children: 2 });
+  const single = evaluateSpainDNV({ ...base, income: 3000 }, MID_2026);
+  const family = evaluateSpainDNV({ ...base, income: 3000, partner: true, children: 2 }, MID_2026);
   assert.equal(single.status, "likely");
   assert.equal(family.status, "not_eligible");
 });

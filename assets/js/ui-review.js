@@ -9,8 +9,8 @@ const REQ = Object.fromEntries(DNV.ROUTE.requirements.map((r) => [r.id, r.title]
 const LABELS = {
   age: "Age", citizenships: "Citizenship", residence: "Lives in", residenceStatus: "Status there", permitType: "Permit type",
   work: "Work", employerLocation: "Employer location", spanishShare: "Spanish clients (%)", relationshipMonths: "Months with employer/clients",
-  owns100: "Owns 100% of company", companyAge: "Company ≥ 1 year", qualification: "Qualification", regulatedProfession: "Regulated profession",
-  income: "Gross monthly income (€)", savings: "Savings (€)", partner: "Partner", children: "Children", parents: "Dependent parents",
+  owns100: "Sole owner or controls company", companyAge: "Company ≥ 1 year", qualification: "Qualification", regulatedProfession: "Regulated profession",
+  income: "Gross monthly income (€)", savings: "Savings (€)", partner: "Partner", familyEU: "Partner is EU/EEA/Swiss or Spanish citizen", children: "Children", parents: "Dependent parents",
   criminal: "Criminal record", spainTaxResident5y: "Spanish tax resident (5y)",
 };
 const VALUES = {
@@ -20,6 +20,7 @@ const VALUES = {
   local_employee: "Local employee", retired: "Retired / passive income", student: "Student", not_working: "Not working",
   abroad: "Outside Spain", spain: "In Spain", unknown: "Not sure", yes: "Yes", no: "No", none: "None declared", unsure: "Not sure",
   degree: "Degree", experience: "3+ years' experience", neither: "Neither",
+  eu: "Yes — EU/EEA/Swiss", es: "Yes — Spanish",
 };
 const show = (k, v) => v == null ? "—" : typeof v === "string" && VALUES[v] && !["residence"].includes(k) ? VALUES[v] : k === "citizenships" ? v.map(regionName).join(", ") : k === "residence" ? regionName(v) : typeof v === "boolean" ? (v ? "Yes" : "No") : String(v);
 const now = () => new Date().toISOString();

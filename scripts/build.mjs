@@ -122,7 +122,7 @@ for (const file of walk(join(ROOT, "src/pages"))) {
 /* ---------- 2. Route page (Spain DNV) ---------- */
 const S = DNV.SOURCES;
 const srcLinks = (keys) => keys.map((k) => `<a href="${esc(S[k].url)}" rel="noopener" target="_blank">${esc(S[k].short)}</a>`).join(" · ");
-const th0 = DNV.incomeThresholds(0), th1 = DNV.incomeThresholds(1), th2 = DNV.incomeThresholds(2);
+const th0 = DNV.incomeThresholds(0);
 const R = DNV.ROUTE;
 
 const routeBody = `
@@ -150,17 +150,15 @@ const routeBody = `
   </section>
 
   <section class="read">
-    <h2>Minimum income in 2026</h2>
-    <p>The requirement is a percentage of Spain's minimum wage (SMI), which for 2026 is €${DNV.SMI_MONTHLY_14.toLocaleString("en-GB")} per month in 14 payments (€${DNV.SMI_ANNUAL.toLocaleString("en-GB")} per year). Amounts are gross monthly income from work.</p>
+    <h2>Minimum income</h2>
+    <p>The requirement is a percentage of Spain's monthly minimum wage (SMI): 200% for you, plus 75% for the first family member and 25% for each additional one. Amounts are gross monthly income from work.</p>
     <div class="table-wrap"><table>
-      <thead><tr><th>Household</th><th>Share of SMI</th><th>Monthly (14 payments)</th><th>If assessed on 12 payments</th></tr></thead>
+      <thead><tr><th>Household</th><th>Share of SMI</th>${DNV.SMI_TABLE.map((r) => `<th>${r.year}<br><span class="small muted">SMI €${r.monthly.toLocaleString("en-GB")}/month, from ${fmtDate(r.from)}</span></th>`).join("")}</tr></thead>
       <tbody>
-        <tr><td>You alone</td><td>200%</td><td class="num">€${th0.monthly14.toLocaleString("en-GB")}</td><td class="num">€${th0.monthly12.toLocaleString("en-GB")}</td></tr>
-        <tr><td>+ first family member</td><td>+75%</td><td class="num">€${th1.monthly14.toLocaleString("en-GB")}</td><td class="num">€${th1.monthly12.toLocaleString("en-GB")}</td></tr>
-        <tr><td>+ each additional member</td><td>+25%</td><td class="num">€${th2.monthly14.toLocaleString("en-GB")} (2 members)</td><td class="num">€${th2.monthly12.toLocaleString("en-GB")} (2 members)</td></tr>
+        ${[[0, "You alone", "200%"], [1, "You + 1 family member", "275%"], [2, "You + 2 family members", "300%"], [3, "You + 3 family members", "325%"]].map(([n, label, pct]) => `<tr><td>${label}</td><td>${pct}</td>${DNV.SMI_TABLE.map((r) => `<td class="num">€${Math.round(DNV.shareFor(n) * r.monthly).toLocaleString("en-GB")}</td>`).join("")}</tr>`).join("\n        ")}
       </tbody>
     </table></div>
-    <p class="small muted" style="margin-top:10px">Spanish consulates publish the 14-payment figures (e.g. €2,442 for one person). Official pages do not say whether the UGE-CE uses 14 or 12 payments, so we show both. Savings can cover a shortfall for the whole validity of the permit. Source: ${srcLinks(["smi", "faq", "consulate"])}</p>
+    <p class="small muted" style="margin-top:10px">Consulates publish these monthly figures (for example €2,442 for one person in 2026). The UGE-CE publishes no euro amount, and no official source uses annual SMI ÷ 12 — keep a margin anyway. Which year's figure applies to an application filed in one year and decided in the next is not stated; ask a lawyer. Savings can top up (not replace) income from work for the whole validity requested — up to 36 months for a permit from Spain. Source: ${srcLinks(["smi", "smi2027", "consulateTable", "faq", "docsMain"])}</p>
   </section>
 
   <section>
@@ -210,8 +208,8 @@ const routeBody = `
 </div>`;
 
 written.push(out("/routes/spain-digital-nomad", layout({
-  title: "Spain Digital Nomad Visa: requirements, income, documents (2026)",
-  description: `Spain's residence for international remote workers: who qualifies, the 2026 minimum income (€${th0.monthly14.toLocaleString("en-GB")}/month for one person), documents, fees and how to apply — checked against official sources.`,
+  title: "Spain Digital Nomad Visa: requirements, income, documents",
+  description: `Spain's residence for international remote workers: who qualifies, the minimum income (€${th0.monthly.toLocaleString("en-GB")}/month for one person in ${th0.year}), documents, fees and how to apply — checked against official sources.`,
   path: "/routes/spain-digital-nomad", body: routeBody,
 })));
 sitemap.push("/routes/spain-digital-nomad");

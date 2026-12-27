@@ -11,6 +11,8 @@ const root = document.getElementById("case-root");
 const id = new URLSearchParams(location.search).get("id");
 const S = DNV.SOURCES;
 const REQ = Object.fromEntries(DNV.ROUTE.requirements.map((r) => [r.id, r]));
+REQ.switch = { title: "Switching from your current status in Spain", sources: ["faq"] };
+REQ["eu-family"] = { title: "Family member of an EU or Spanish citizen", sources: ["law", "faq"] };
 REQ.switch = { title: "Switching from your current permit" };
 const eur = (n) => "€" + Math.round(n).toLocaleString("en-GB");
 const ICON = { met: "✓", not_met: "✕", unknown: "?", na: "–" };
@@ -123,7 +125,7 @@ function requirementsSection(dnv, p) {
     <div class="panel tight"><ul class="checks">
       ${dnv.checks.map((ch) => `<li><span class="ico ${ch.status}" aria-label="${ch.status.replace("_", " ")}">${ICON[ch.status]}</span><div><div class="t">${esc((REQ[ch.id] || {}).title || ch.id)}</div><div class="d">${esc(ch.note)}</div>${REQ[ch.id] && REQ[ch.id].sources ? `<div class="src">Source: ${srcLinks(REQ[ch.id].sources)}</div>` : ""}</div></li>`).join("")}
     </ul></div>
-    <p class="small muted" style="margin-top:10px">Household of ${1 + familyCount(p)}: minimum ${eur(th.monthly14)} gross per month (${Math.round(th.share * 100)}% of the 2026 minimum wage), or ${eur(th.monthly12)} if assessed on 12 payments. Health insurance and Social Security are part of your plan below.</p>
+    <p class="small muted" style="margin-top:10px">Household of ${1 + familyCount(p)}: minimum ${eur(th.monthly)} gross per month from work (${Math.round(th.share * 100)}% of the ${th.year} monthly minimum wage)${th.next ? `; from ${fmtDate(th.next.from)}: ${eur(th.next.monthly)}` : ""}. Health insurance and Social Security are part of your plan below.</p>
   </section>`;
 }
 
@@ -371,7 +373,7 @@ async function lookupAgent(c) {
         download(`${c.id}.handoff.json`, {
           schema: "crossing-handoff/1.0",
           issuer: { name: "Crossing", aiid: "aiid:00000000000004", url: "https://crossing.express" },
-          recipient: { aiid: `aiid:${n}`, did: `did:web:aiagentid.org:agent:${Number(n)}`, name: rec.name || null },
+          recipient: { aiid: `aiid:${n}`, did: `did:web:aiagentid.org:agent:${n}`, name: rec.name || null },
           consent: { given_at: now, by: "case owner", scope: ["case.profile", "case.analysis", "case.progress", "case.review"], purpose: "Assist the owner with this relocation case." },
           case: c,
           analysis: analyse(c.profile),

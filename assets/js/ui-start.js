@@ -57,6 +57,7 @@ function readProfile() {
     criminal: val("criminal") || null,
     spainTaxResident5y: val("spainTaxResident5y") || null,
     partner: val("partner") === "yes",
+    familyEU: val("partner") === "yes" ? val("familyEU") || null : null,
     children: num(val("children")) || 0,
     parents: num(val("parents")) || 0,
     languages: [...form.querySelectorAll('input[name="lang"]:checked')].map((i) => i.value),
@@ -80,7 +81,7 @@ function fill(p) {
     if (p[k] != null) form.elements[k].value = p[k];
   if (p.residence) form.elements.residence.value = p.residence;
   if (p.permitType) form.elements.permitType.value = p.permitType;
-  for (const k of ["residenceStatus", "work", "employerLocation", "owns100", "companyAge", "qualification", "regulatedProfession", "criminal", "spainTaxResident5y", "climate", "timeline"])
+  for (const k of ["residenceStatus", "work", "employerLocation", "owns100", "companyAge", "qualification", "regulatedProfession", "criminal", "spainTaxResident5y", "climate", "timeline", "familyEU"])
     setRadio(k, p[k]);
   setRadio("partner", p.partner ? "yes" : "no");
   for (const l of p.languages || []) { const el = form.querySelector(`input[name="lang"][value="${l}"]`); if (el) el.checked = true; }
@@ -94,6 +95,7 @@ function sync() {
   const work = val("work");
   form.querySelectorAll("[data-show]").forEach((el) => el.classList.toggle("hidden", !el.dataset.show.split(" ").includes(work)));
   document.getElementById("permit-type-field").classList.toggle("hidden", val("residenceStatus") !== "temporary");
+  document.getElementById("family-eu-field").classList.toggle("hidden", val("partner") !== "yes");
 }
 
 /* Steps */

@@ -3,7 +3,7 @@
 // Research notes with quotes: docs/research/spain-dnv-sources.md
 // Do not edit a figure without re-checking the cited source and updating LAST_VERIFIED.
 
-export const LAST_VERIFIED = "2026-12-26";
+export const LAST_VERIFIED = "2026-12-27";
 
 export const SOURCES = {
   law: {
@@ -54,6 +54,24 @@ export const SOURCES = {
     url: "https://www.boe.es/boe/dias/2026/02/19/pdfs/BOE-A-2026-3815.pdf",
     publisher: "Boletín Oficial del Estado",
   },
+  smi2027: {
+    short: "RD 1013/2026 (BOE)",
+    title: "Real Decreto 1013/2026 — minimum wage (SMI) for 2027, in force from 1 January 2027",
+    url: "https://www.boe.es/boe/dias/2026/11/19/pdfs/BOE-A-2026-24189.pdf",
+    publisher: "Boletín Oficial del Estado",
+  },
+  consulateTable: {
+    short: "Embassy in Hanoi — SMI table",
+    title: "Income thresholds for the telework visa based on SMI 2026 (Embassy of Spain in Hanoi)",
+    url: "https://www.exteriores.gob.es/DocumentosAuxiliaresSC/Vietnam/HANOI%20%28E%29/SMI.pdf",
+    publisher: "Ministerio de Asuntos Exteriores",
+  },
+  procedure: {
+    short: "Ley 39/2015 (BOE)",
+    title: "Ley 39/2015, art. 30.2 — deadlines in days are working days unless stated otherwise",
+    url: "https://www.boe.es/buscar/act.php?id=BOE-A-2015-10565",
+    publisher: "Boletín Oficial del Estado",
+  },
   consulate: {
     short: "Consulate page",
     title: "Telework visa — example consular page (Consulate General of Spain in Houston)",
@@ -74,10 +92,35 @@ export const SOURCES = {
   },
 };
 
-// Minimum wage 2026 (RD 126/2026): 1,221 €/month in 14 payments (17,094 €/year).
-export const SMI_MONTHLY_14 = 1221;
-export const SMI_ANNUAL = 17094;
-export const SMI_MONTHLY_12 = SMI_ANNUAL / 12; // 1,424.50 € — used if income is assessed on 12 payments
+// Spanish minimum wage (SMI) by year. Thresholds use the MONTHLY SMI set by the decree
+// (14-payment base): UGE-CE says "200% del SMI vigente" monthly; consulates publish
+// 2,442 € for 2026 (Embassy in Hanoi table, Consulate in Houston). No official source uses
+// annual ÷ 12, which is shown only as a safety margin. See docs/research/spain-dnv-reverify-2026-12-27.md
+export const SMI_TABLE = [
+  { year: 2026, from: "2026-01-01", monthly: 1221, annual: 17094, source: "smi" },
+  { year: 2027, from: "2027-01-01", monthly: 1286, annual: 18004, source: "smi2027" },
+];
+
+const isoDay = (d) => (d instanceof Date ? d : new Date(d || Date.now())).toISOString().slice(0, 10);
+
+export function smiFor(date) {
+  const day = isoDay(date);
+  let cur = SMI_TABLE[0];
+  for (const r of SMI_TABLE) if (r.from <= day) cur = r;
+  return cur;
+}
+
+// The next SMI if it is already published and takes effect within `days` days.
+export function upcomingSmi(date, days = 90) {
+  const day = isoDay(date);
+  const limit = isoDay(new Date(new Date(day).getTime() + days * 864e5));
+  return SMI_TABLE.find((r) => r.from > day && r.from <= limit) || null;
+}
+
+// Back-compat constants (current year at load time).
+export const SMI_MONTHLY_14 = smiFor().monthly;
+export const SMI_ANNUAL = smiFor().annual;
+export const SMI_MONTHLY_12 = SMI_ANNUAL / 12;
 
 // Income thresholds as % of SMI (UGE FAQ Q19; documentation list).
 export const INCOME_SHARE = { applicant: 2.0, firstFamilyMember: 0.75, eachAdditional: 0.25 };
@@ -87,6 +130,10 @@ export const VALIDITY = {
   permitMonths: 36, // art. 74 quinquies.2 — up to three years
   renewalMonths: 24, // art. 74 quinquies.3
 };
+
+// Savings may top up (not replace) income from work for the whole validity requested
+// ("toda la vigencia de la autorización" — UGE-CE documentation list).
+export const SAVINGS_MONTHS = { consulate: VALIDITY.visaMonths, inSpain: VALIDITY.permitMonths };
 
 export const FEES = {
   ugeInitialEUR: 73.26, // UGE FAQ Q20 — per applicant, also each family member
@@ -131,7 +178,7 @@ export const ROUTE = {
       id: "relationship",
       title: "At least 3 months of working relationship",
       detail:
-        "You must have worked for the employer (or, as a freelancer, for one or more foreign companies) for at least the last 3 months before applying. If you own 100% of the company, the length of the relationship is assumed.",
+        "You must have worked for the employer (or, as a freelancer, for one or more foreign companies) for at least the last 3 months before applying. If you are the sole owner of the company or have effective control of it, the length of the relationship is assumed — the company must still have more than 1 year of activity.",
       sources: ["law", "docsMain"],
     },
     {
@@ -151,28 +198,28 @@ export const ROUTE = {
       id: "qualification",
       title: "Degree or 3 years of professional experience",
       detail:
-        "A university or postgraduate degree, vocational training, or business school qualification — or at least 3 years of professional experience. For regulated professions, homologation of the degree or a notarised declaration that you will not practise that profession in Spain.",
+        "A university or postgraduate degree, vocational training, or business school qualification — or at least 3 years of professional experience in similar functions. For regulated professions, the UGE-CE accepts homologation of the degree or a notarised declaration that you will not practise that profession in Spain; consulates may require homologation.",
       sources: ["law", "docsMain"],
     },
     {
       id: "income",
       title: "Minimum gross monthly income from work",
       detail:
-        "200% of the Spanish minimum wage (SMI) for the applicant, plus 75% for the first family member and 25% for each additional one. Amounts are gross. Savings or liquid assets may cover a shortfall for the whole validity of the permit.",
-      sources: ["faq", "docsMain", "smi", "consulate"],
+        "200% of the monthly Spanish minimum wage (SMI) for the applicant, plus 75% for the first family member and 25% for each additional one, all on the same monthly base. Amounts are gross and must come from work. Savings can top up — not replace — income from work, and must cover the shortfall for the whole validity requested (up to 36 months for a permit from Spain).",
+      sources: ["faq", "docsMain", "smi", "smi2027", "consulateTable", "consulate"],
     },
     {
       id: "criminal",
       title: "No criminal record",
       detail:
-        "Criminal record certificates from Spain and every country where you lived in the last 2 years, plus a sworn declaration covering the last 5 years. Some consulates ask for more (for example certificates covering 5 years).",
+        "By law and for the UGE-CE: criminal record certificates from every country where you lived in the last 2 years, plus a sworn declaration covering the last 5 years. Only offences that are crimes under Spanish law count. Some consulates (for example Houston and New York) ask for certificates covering 5 years. Minors coming as family members do not need one.",
       sources: ["law", "faq", "consulate"],
     },
     {
       id: "legal-stay",
       title: "Not staying irregularly in Spain",
       detail:
-        "You cannot be in Spain irregularly. Applications from inside Spain require a regular stay (for example a visa-free or visa stay that has not expired).",
+        "You cannot be in Spain irregularly. Applications from inside Spain require a regular stay (for example a visa-free or visa stay that has not expired). Holders of a non-lucrative residence permit cannot switch; students with a stay that allows work can switch only if they have been registered in Spanish Social Security since the remote work began.",
       sources: ["law"],
     },
     {
@@ -205,13 +252,14 @@ export const ROUTE = {
       title: "Apply from Spain: residence permit with the UGE-CE",
       validity: "Up to 3 years, renewable for 2-year periods",
       decision:
-        "20 days by law; if there is no decision in time, the permit is granted by administrative silence (you can request a certificate of this)",
+        "20 working days by law; if there is no decision in time, the permit is granted by administrative silence (you can request a certificate of this)",
       notes: [
         "Only possible while you are in Spain legally. Filing extends your current legal stay until a decision is made.",
-        "Filing is online only, with a digital certificate, on the Ministry's electronic office (form MI-T; MI-F for family members).",
+        "Filing is online, with a digital certificate, on the Ministry's electronic office (form MI-T; MI-F for family members) — by you or by a representative with their own digital certificate.",
+        "Renewal: apply within 60 days before expiry; an application filed up to 90 days after expiry is still accepted, but a fine may apply.",
         "After approval you must register with Social Security; if you do not, the permit can be terminated. Permits longer than 6 months require a foreigner identity card (TIE).",
       ],
-      sources: ["law", "filing", "faq"],
+      sources: ["law", "filing", "faq", "procedure"],
     },
   },
   documents: {
@@ -237,7 +285,7 @@ export const ROUTE = {
       { id: "ss-freelancer", title: "Plan to register in the Spanish self-employed scheme (RETA) — mandatory for freelancers", sources: ["faq"] },
     ],
     owner: [
-      { id: "ownership", title: "Proof of 100% ownership of the company (relationship length is then assumed)", sources: ["docsMain"] },
+      { id: "ownership", title: "Proof that you are the sole owner or have effective control of the company (relationship length is then assumed)", sources: ["docsMain"] },
       { id: "corp-tax", title: "The company's latest corporate tax return and its social security employee history", sources: ["docsMain"] },
     ],
     family: [
@@ -249,27 +297,49 @@ export const ROUTE = {
   facts: [
     { text: "Family members (spouse or partner, children, dependent parents) can apply together with you or later, and may work without restriction.", sources: ["law", "faq"] },
     { text: "Holders of a non-lucrative residence permit cannot switch to this permit, because that permit does not allow work.", sources: ["faq"] },
-    { text: "Remote employees on this visa may opt for Spain's special tax regime for incoming workers (24% flat rate on employment income up to 600,000 €) if they were not Spanish tax residents in the previous 5 years.", sources: ["tax"] },
+    { text: "Remote employees with this visa may opt for Spain's special tax regime for incoming workers (art. 93 LIRPF): 24% on general income up to 600,000 €, if they were not Spanish tax residents in the previous 5 years. The option must be filed within 6 months of registering with Spanish Social Security. Freelancers qualify only as entrepreneurs (art. 70 Ley 14/2013) or highly qualified start-up / R&D professionals.", sources: ["tax"] },
+    { text: "EU, EEA and Swiss citizens — and anyone to whom EU free-movement law applies, including non-EU family members of EU citizens — use the EU regime instead of this permit.", sources: ["law", "faq"] },
+    { text: "If your employer has a branch or entity in Spain, the right route is usually an intra-company transfer, not this permit.", sources: ["faq"] },
+    { text: "Consulates add their own requirements: several ask for a NIE before you apply, a passport valid for at least 1 year, or proof of Social Security registration before issuing the visa. Check your consulate's page.", sources: ["consulate"] },
   ],
   limits: [
-    "The law does not say whether the 20-day deadline counts working or calendar days.",
-    "Official pages do not state whether income is assessed on 14 or 12 monthly payments; consulates publish the 14-payment figure.",
+    "Consulates publish the threshold on the monthly SMI (2,442 € in 2026); the UGE-CE publishes no euro figure, so its examiners' exact practice is not confirmed.",
+    "Which year's SMI applies to an application filed in one year and decided in the next is not stated.",
+    "How much of the amount savings may cover, and how consulates treat savings, is not stated.",
+    "Freelancers from countries with a bilateral Social Security agreement: the UGE-CE says they must join RETA, some consulates say they may keep their home system.",
+    "Whether job-seekers and other statuses not named in the FAQ can switch from Spain, and whether family members of Spanish nationals can use this route, is not stated.",
+    "Consular visa fees differ by nationality; the renewal fee and the TIE card fee for this permit were not confirmed.",
     "We found no official statement on whether years on this permit count towards long-term residence or citizenship.",
-    "We have not verified whether freelancers on this permit qualify for the special tax regime.",
     "Real processing times vary and are not published.",
   ],
-  sourceKeys: ["law", "faq", "docsMain", "docsFamily", "uge", "filing", "fee", "smi", "consulate", "tax"],
+  sourceKeys: ["law", "faq", "docsMain", "docsFamily", "uge", "filing", "fee", "smi", "smi2027", "consulateTable", "consulate", "procedure", "tax"],
 };
 
-export function incomeThresholds(familyMembers) {
+export function shareFor(familyMembers) {
   const n = Math.max(0, familyMembers | 0);
-  const share =
+  return (
     INCOME_SHARE.applicant +
     (n >= 1 ? INCOME_SHARE.firstFamilyMember : 0) +
-    (n > 1 ? (n - 1) * INCOME_SHARE.eachAdditional : 0);
+    (n > 1 ? (n - 1) * INCOME_SHARE.eachAdditional : 0)
+  );
+}
+
+// monthly: the official threshold (monthly SMI × share).
+// monthly12: annual SMI ÷ 12 × share — a safety margin only, not a legal threshold.
+// next: the same for the next SMI if already published and in force within 90 days.
+export function incomeThresholds(familyMembers, date) {
+  const share = shareFor(familyMembers);
+  const smi = smiFor(date);
+  const up = upcomingSmi(date);
+  const calc = (r) => ({ year: r.year, from: r.from, monthly: Math.round(share * r.monthly), monthly12: Math.round((share * r.annual) / 12), source: r.source });
+  const cur = calc(smi);
   return {
     share,
-    monthly14: Math.round(share * SMI_MONTHLY_14),
-    monthly12: Math.round(share * SMI_MONTHLY_12),
+    year: cur.year,
+    monthly: cur.monthly,
+    monthly14: cur.monthly, // legacy name
+    monthly12: cur.monthly12,
+    source: cur.source,
+    next: up ? calc(up) : null,
   };
 }

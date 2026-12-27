@@ -8,6 +8,7 @@ import * as DNV from "./data/route-es-dnv.js";
 export const ENGINE_VERSION = "1.0.0";
 
 const fmtEUR = (n) => "€" + Math.round(n).toLocaleString("en-GB");
+const fmtDay = (iso) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 const REGION = (() => { try { return new Intl.DisplayNames(["en"], { type: "region" }); } catch { return null; } })();
 const countryName = (code) => { try { return (code && REGION ? REGION.of(code) : code) || code; } catch { return String(code); } };
 
@@ -138,7 +139,7 @@ export function maxFit(p) {
 /* 3. Spain — international remote worker route                     */
 /* ---------------------------------------------------------------- */
 
-export function evaluateSpainDNV(p) {
+export function evaluateSpainDNV(p, date = new Date()) {
   const checks = [];
   const missing = [];
   const obstacles = [];
@@ -148,7 +149,9 @@ export function evaluateSpainDNV(p) {
     if (status === "not_met") obstacles.push({ id, text: note });
   };
   const fam = familyCount(p);
-  const th = DNV.incomeThresholds(fam);
+  const th = DNV.incomeThresholds(fam, date);
+  const inSpain = p.residence === "ES";
+  const path = inSpain && ["visitor", "temporary"].includes(p.residenceStatus) && p.permitType !== "non_lucrative" ? "inSpain" : "consulate";
 
   // Nationality
   if (isFreeMovementCitizen(p)) {
@@ -191,7 +194,7 @@ export function evaluateSpainDNV(p) {
 
   // Relationship length
   if (remoteTypes.includes(p.work)) {
-    if (p.work === "business_owner" && p.owns100 === "yes") set("relationship", "met", "You own 100% of the company, so the relationship length is assumed.");
+    if (p.work === "business_owner" && p.owns100 === "yes") set("relationship", "met", "You are the sole owner or control the company, so the relationship length is assumed.");
     else if (p.relationshipMonths == null || p.relationshipMonths === "") set("relationship", "unknown", "Length of the working relationship not provided.", "How many months have you worked with your current employer or clients?");
     else if (Number(p.relationshipMonths) >= 3) set("relationship", "met", `${Number(p.relationshipMonths)} months with your employer or clients (minimum 3).`);
     else set("relationship", "not_met", `${Number(p.relationshipMonths)} months with your employer or clients — at least 3 are required before applying.`);
@@ -208,22 +211,31 @@ export function evaluateSpainDNV(p) {
   else if (p.qualification === "neither") set("qualification", "not_met", "A degree or at least 3 years of professional experience is required.");
   else set("qualification", "unknown", "Qualification not provided.", "Do you have a degree, or at least 3 years of professional experience?");
 
-  // Income
+  // Income — official threshold is the monthly SMI × share (see route-es-dnv.js).
   const inc = p.income === "" || p.income == null ? null : Number(p.income);
   const sav = Number(p.savings) || 0;
+  const months = DNV.SAVINGS_MONTHS[path];
+  const nx = th.next;
+  const nextNote = nx ? ` From ${fmtDay(nx.from)} the minimum rises to ${fmtEUR(nx.monthly)} (new minimum wage), and applications decided after that date may be assessed against it.` : "";
   if (inc == null) {
-    set("income", "unknown", `Income not provided. Required: at least ${fmtEUR(th.monthly14)} gross per month for your household.`, "What is your gross monthly income from work?");
-  } else if (inc >= th.monthly12) {
-    set("income", "met", `${fmtEUR(inc)} per month meets the requirement (${fmtEUR(th.monthly14)}–${fmtEUR(th.monthly12)} depending on how it is calculated).`);
-  } else if (inc >= th.monthly14) {
-    set("income", "unknown", `${fmtEUR(inc)} per month meets the officially published figure of ${fmtEUR(th.monthly14)}, but not ${fmtEUR(th.monthly12)} if income is assessed on 12 payments. Ask a lawyer which one applies.`, "Confirm with a lawyer which income threshold applies.");
+    set("income", "unknown", `Income not provided. Required: at least ${fmtEUR(th.monthly)} gross per month from work for your household.${nextNote}`, "What is your gross monthly income from work?");
+  } else if (inc <= 0) {
+    set("income", "not_met", "This permit requires current income from remote work; savings alone are not enough.");
+  } else if (inc >= th.monthly && (!nx || inc >= nx.monthly)) {
+    const margin = inc < th.monthly12 ? ` It is below ${fmtEUR(th.monthly12)} (annual minimum wage ÷ 12), so keep a margin in case an examiner calculates differently.` : "";
+    set("income", "met", `${fmtEUR(inc)} per month meets the minimum of ${fmtEUR(th.monthly)} for your household.${margin}`);
+  } else if (inc >= th.monthly) {
+    set("income", "unknown", `${fmtEUR(inc)} per month meets today's minimum of ${fmtEUR(th.monthly)}, but not ${fmtEUR(nx.monthly)}, which applies from ${fmtDay(nx.from)}. Which figure applies depends on when your application is decided.`, `Ask a lawyer whether ${fmtEUR(th.monthly)} or ${fmtEUR(nx.monthly)} will apply to your application.`);
   } else {
-    const gap = th.monthly14 - inc;
-    const needed = gap * DNV.VALIDITY.visaMonths;
+    const target = nx ? nx.monthly : th.monthly;
+    const targetLabel = nx ? `${fmtEUR(target)} (the minimum from ${fmtDay(nx.from)}; ${fmtEUR(th.monthly)} until then)` : fmtEUR(target);
+    const gap = target - inc;
+    const needed = gap * months;
+    const period = path === "inSpain" ? `${months} months (3-year permit from Spain)` : `${months} months (1-year visa)`;
     if (sav >= needed) {
-      set("income", "unknown", `${fmtEUR(inc)} per month is below ${fmtEUR(th.monthly14)}. Savings may cover the shortfall for the whole permit (about ${fmtEUR(needed)} for a 1-year visa; more for a 3-year permit). Ask a lawyer whether your savings are enough.`, "Can your savings cover the income shortfall for the whole permit?");
+      set("income", "unknown", `${fmtEUR(inc)} per month is below ${targetLabel}. Savings can top up income from work for the whole validity requested: about ${fmtEUR(needed)} for ${period}; you have ${fmtEUR(sav)}. How savings are assessed is not published — a lawyer must confirm.`, "Will my savings be accepted to cover the income shortfall?");
     } else {
-      set("income", "not_met", `${fmtEUR(inc)} per month is below the minimum of ${fmtEUR(th.monthly14)} for your household, and your savings do not cover the gap.`);
+      set("income", "not_met", `${fmtEUR(inc)} per month is below the minimum of ${targetLabel} for your household, and your savings (${fmtEUR(sav)}) do not cover the gap for ${period} (about ${fmtEUR(needed)}).`);
     }
   }
 
@@ -233,7 +245,6 @@ export function evaluateSpainDNV(p) {
   else set("criminal", "unknown", "Criminal record not confirmed.", "Do you have a criminal record in any country where you lived in the last 5 years?");
 
   // Legal stay in Spain
-  const inSpain = p.residence === "ES";
   if (inSpain && p.residenceStatus === "irregular") set("legal-stay", "not_met", "You cannot apply while staying in Spain irregularly.");
   else if (inSpain && !p.residenceStatus) set("legal-stay", "unknown", "Your current status in Spain is not provided.", "What is your current legal status in Spain?");
   else set("legal-stay", "met", inSpain ? "You are in Spain legally." : "You are not in Spain irregularly.");
@@ -243,7 +254,17 @@ export function evaluateSpainDNV(p) {
     set("switch", "not_met", "Holders of a non-lucrative residence permit cannot switch to this permit from Spain.");
   }
 
-  const path = inSpain && ["visitor", "temporary"].includes(p.residenceStatus) && p.permitType !== "non_lucrative" ? "inSpain" : "consulate";
+  // Students may switch only if registered in Spanish Social Security since the remote work began (UGE FAQ Q13)
+  if (inSpain && p.residenceStatus === "temporary" && p.permitType === "study") {
+    set("switch", "unknown", "Students with a stay that allows work can switch only if they have been registered in Spanish Social Security since the remote work began.", "Have you been registered in Spanish Social Security since you started the remote work?");
+  }
+
+  // EU free-movement law also covers non-EU family members of EU citizens (Ley 14/2013 art. 61.2; UGE FAQ Q4)
+  if (p.familyEU === "eu") {
+    set("eu-family", "unknown", "Your spouse or partner is an EU/EEA/Swiss citizen. If EU free-movement law applies to you, you must use the EU family-member residence card instead of this permit.", "Does EU free-movement law apply to me as the family member of an EU citizen?");
+  } else if (p.familyEU === "es") {
+    set("eu-family", "unknown", "Your spouse or partner is a Spanish citizen. Official pages do not say whether family members of Spanish nationals can use this permit; there is a separate family-member regime.", "As the family member of a Spanish citizen, should I use this permit or the family-member regime?");
+  }
 
   let status = "likely";
   if (checks.some((c) => c.status === "not_met")) status = "not_eligible";
@@ -307,7 +328,7 @@ export function lawyerQuestions(p, dnv) {
   const q = [];
   const c = (p.citizenships || []).map(countryName).join(", ");
   if (dnv.checks.find((x) => x.id === "income" && x.status !== "met"))
-    q.push("Is my income (and savings, if needed) enough, and is it assessed on 14 or 12 monthly payments?");
+    q.push("Is my income (and savings, if needed) enough, and which year's minimum wage will apply when my application is decided?");
   if (p.work !== "remote_freelancer")
     q.push(`Does a Social Security agreement between Spain and ${p.residence ? countryName(p.residence) : "my country"} cover my telework, and how do I obtain the certificate?`);
   if (p.regulatedProfession === "yes" || p.regulatedProfession === "unknown")
@@ -328,8 +349,8 @@ export function lawyerQuestions(p, dnv) {
 /* 5. Whole case                                                    */
 /* ---------------------------------------------------------------- */
 
-export function analyse(p) {
-  const dnv = evaluateSpainDNV(p);
+export function analyse(p, date = new Date()) {
+  const dnv = evaluateSpainDNV(p, date);
   const max = maxFit(p);
   const countries = COUNTRIES.filter((c) => c.code !== p.residence)
     .map((c) => {
@@ -371,6 +392,8 @@ export const MATERIAL_FIELDS = [
   "spanishShare", "relationshipMonths", "owns100", "companyAge", "qualification", "regulatedProfession",
   "income", "savings", "partner", "children", "parents", "criminal", "spainTaxResident5y",
 ];
+// Added later: included in the hash only when answered, so older cases keep their hash.
+const OPTIONAL_MATERIAL = ["familyEU"];
 
 export function materialFacts(p) {
   const out = {};
@@ -380,6 +403,7 @@ export function materialFacts(p) {
     if (v === "" || v === undefined) v = null;
     out[k] = v;
   }
+  for (const k of OPTIONAL_MATERIAL) if (p[k] != null && p[k] !== "" && p[k] !== "no") out[k] = p[k];
   return out;
 }
 

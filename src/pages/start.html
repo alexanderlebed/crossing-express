@@ -82,7 +82,7 @@ scripts: /assets/js/ui-start.js
       </div>
       <div data-show="business_owner" class="hidden">
         <fieldset>
-          <legend>Do you own 100% of the company?</legend>
+          <legend>Are you the sole owner of the company, or do you control it?</legend>
           <div class="choices inline">
             <label class="choice"><input type="radio" name="owns100" value="yes"> Yes</label>
             <label class="choice"><input type="radio" name="owns100" value="no"> No</label>
@@ -170,6 +170,14 @@ scripts: /assets/js/ui-start.js
         <div class="choices inline">
           <label class="choice"><input type="radio" name="partner" value="no"> No</label>
           <label class="choice"><input type="radio" name="partner" value="yes"> Yes</label>
+        </div>
+      </fieldset>
+      <fieldset class="hidden" id="family-eu-field">
+        <legend>Is your spouse or partner a citizen of the EU, EEA, Switzerland or Spain?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="familyEU" value="no"> No</label>
+          <label class="choice"><input type="radio" name="familyEU" value="eu"> Yes — EU, EEA or Swiss citizen</label>
+          <label class="choice"><input type="radio" name="familyEU" value="es"> Yes — Spanish citizen</label>
         </div>
       </fieldset>
       <div class="inline-fields">
