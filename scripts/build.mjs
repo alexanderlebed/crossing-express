@@ -33,7 +33,7 @@ const UI = (lang) => { setLocale(lang); return {
   tagline: t("layout.tagline", "Crossing — your case for Spain's residence for international remote workers, requirement by requirement."),
   notAdvice: t("layout.notAdvice", "Information, not legal advice. Automated results are preliminary until a qualified lawyer reviews them."),
   legalForce: t("layout.legalForce", "Only the official legislation has legal force. Texts on Crossing, in any language, summarise it and may be out of date."),
-  machine: t("layout.machine", "This page was translated by AI and has not yet been checked by a person. If it differs from the English version, the English version prevails."),
+  machine: t("layout.machine", "Translation prepared with AI."),
   pricing: t("layout.pricing", "Pricing"), privacy: t("layout.privacy", "Privacy"), terms: t("layout.terms", "Terms"),
   registry: t("layout.registry", "Crossing in the AI Agent ID registry:"),
 }; };
@@ -91,14 +91,14 @@ ${scripts.map((x) => `<script type="module" src="${x}"></script>`).join("\n")}
   </div>
 </header>
 <main id="main">
-${info.review === "machine" ? `<div class="wrap"><p class="notice warn small" style="margin-top:16px">${esc(u.machine)}</p></div>\n` : ""}${body}
+${body}
 </main>
 <footer class="site-footer">
   <div class="wrap cols">
     <div>
       <p>${esc(u.tagline).replace("Crossing", "<strong>Crossing</strong>")}</p>
       <p class="small">${esc(u.notAdvice)}</p>
-      <p class="small">${esc(u.legalForce)}</p>
+      <p class="small">${info.review === "machine" ? esc(u.machine) + " " : ""}${esc(u.legalForce)}</p>
     </div>
     <div>
       <ul>

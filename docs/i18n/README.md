@@ -21,7 +21,7 @@ For right-to-left languages set `dir: "rtl"`; the CSS uses logical properties (`
 
 ## Review status
 
-- `machine`: translated by AI, not checked by a person. Every page shows a notice, and the English version prevails.
+- `machine`: translated by AI, not checked by a person. Every page shows a line in the footer, and the English version prevails.
 - `reviewed`: checked by a named person on a date (`reviewer`, `reviewedOn` are required; the tests enforce it).
 
 Current: English (source), Spanish (machine — the reference for other translations, to be checked by the lawyer), Russian (machine).

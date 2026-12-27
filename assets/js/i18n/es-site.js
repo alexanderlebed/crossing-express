@@ -11,7 +11,7 @@ registerCatalog("es", {
   "layout.tagline": "Crossing: su expediente de residencia para teletrabajo de carácter internacional en España, requisito por requisito.",
   "layout.notAdvice": "Información, no asesoramiento jurídico. Los resultados automáticos son preliminares hasta que los revise un abogado cualificado.",
   "layout.legalForce": "Solo la legislación oficial tiene fuerza jurídica. Los textos de Crossing, en cualquier idioma, la resumen y pueden no estar actualizados.",
-  "layout.machine": "Esta página ha sido traducida por IA y todavía no la ha revisado una persona. Si difiere de la versión en inglés, prevalece la versión en inglés.",
+  "layout.machine": "Traducción preparada con IA.",
   "layout.pricing": "Precios",
   "layout.privacy": "Privacidad",
   "layout.terms": "Condiciones",
