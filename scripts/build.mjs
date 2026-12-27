@@ -74,7 +74,7 @@ ${scripts.map((x) => `<script type="module" src="${x}"></script>`).join("\n")}
 <a class="skip" href="#main">${u.skip}</a>
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="${P(lang, "/")}">Crossing</a>
+    <a class="brand" href="${P(lang, "/")}"><img src="/assets/img/geese-150.webp" srcset="/assets/img/geese-150.webp 1x, /assets/img/geese-300.webp 2x" width="78" height="26" alt="">Crossing</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">${u.menu}</button>
     <nav class="nav" id="site-nav" aria-label="Main">
         ${nav}
