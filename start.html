@@ -1,14 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Start your case — Crossing</title>
-<meta name="description" content="Answer a few questions about your situation to get your personal relocation case: suitable countries, your legal route, documents and a step-by-step plan.">
+<meta name="description" content="Answer a few questions to check whether you can apply for Spain's residence for international remote workers, and get your documents, steps and questions for a lawyer.">
 <link rel="canonical" href="https://crossing.express/start">
+<link rel="alternate" hreflang="en" href="https://crossing.express/start">
+<link rel="alternate" hreflang="es" href="https://crossing.express/es/start">
+<link rel="alternate" hreflang="ru" href="https://crossing.express/ru/start">
+<link rel="alternate" hreflang="x-default" href="https://crossing.express/start">
 <meta property="og:title" content="Start your case — Crossing">
-<meta property="og:description" content="Answer a few questions about your situation to get your personal relocation case: suitable countries, your legal route, documents and a step-by-step plan.">
+<meta property="og:description" content="Answer a few questions to check whether you can apply for Spain's residence for international remote workers, and get your documents, steps and questions for a lawyer.">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://crossing.express/start">
 <meta name="theme-color" content="#fbfaf7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -23,10 +28,10 @@
     <a class="brand" href="/">Crossing</a>
     <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-        <a href="/routes">Routes</a>
-        <a href="/countries">Countries</a>
+        <a href="/routes/spain-digital-nomad">Requirements</a>
         <a href="/how-it-works">How it works</a>
         <a href="/case" data-if-case class="hidden">My cases</a>
+        <span class="lang-switch" aria-label="Language"><span aria-current="true" lang="en">EN</span> <a href="/es/start" hreflang="es" lang="es" title="Español">ES</a> <a href="/ru/start" hreflang="ru" lang="ru" title="Русский">RU</a></span>
         <a class="btn" href="/start">Start your case</a>
     </nav>
   </div>
@@ -34,7 +39,7 @@
 <main id="main">
 <div class="wrap read">
   <h1>Your situation</h1>
-  <p class="muted">Five short steps. Answers are saved in this browser as you go. If you are unsure, choose "Not sure" — we will list it as something to check.</p>
+  <p class="muted">For Spain's residence for international remote workers. Five short steps. Answers are saved in this browser as you go. If you are unsure, choose "Not sure" — we will list it as something to check.</p>
 
   <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <p class="small muted" id="step-label" aria-live="polite"></p>
@@ -54,7 +59,8 @@
       </div>
       <div class="field">
         <label for="age">Age</label>
-        <input id="age" name="age" type="number" inputmode="numeric" min="0" max="120" style="max-width:120px">
+        <input id="age" name="age" type="number" inputmode="numeric" min="16" max="100" step="1" style="max-width:120px">
+        <div class="error hidden" data-err="age"></div>
       </div>
       <div class="field">
         <label for="residence">Country where you live now</label>
@@ -122,13 +128,15 @@
         <div class="field">
           <label for="spanishShare">Share of your work for Spanish companies (%)</label>
           <p class="hint">Enter 0 if none.</p>
-          <input id="spanishShare" name="spanishShare" type="number" inputmode="numeric" min="0" max="100" style="max-width:120px">
+          <input id="spanishShare" name="spanishShare" type="number" inputmode="numeric" min="0" max="100" step="1" style="max-width:120px">
+          <div class="error hidden" data-err="spanishShare"></div>
         </div>
       </div>
       <div data-show="remote_employee remote_freelancer business_owner" class="hidden">
         <div class="field">
           <label for="relationshipMonths">Months working with your current employer or clients</label>
-          <input id="relationshipMonths" name="relationshipMonths" type="number" inputmode="numeric" min="0" max="600" style="max-width:120px">
+          <input id="relationshipMonths" name="relationshipMonths" type="number" inputmode="numeric" min="0" max="600" step="1" style="max-width:120px">
+          <div class="error hidden" data-err="relationshipMonths"></div>
         </div>
         <fieldset>
           <legend>Has your employer or main client company operated for at least 1 year?</legend>
@@ -138,18 +146,36 @@
             <label class="choice"><input type="radio" name="companyAge" value="unknown"> Not sure</label>
           </div>
         </fieldset>
+        <fieldset>
+          <legend>Can all of your work be done remotely, without being physically present anywhere?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="remoteOnly" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" name="remoteOnly" value="no"> No</label>
+            <label class="choice"><input type="radio" name="remoteOnly" value="unsure"> Not sure</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span data-show-label="remote_employee business_owner">Will your employer give you a letter allowing you to work remotely from Spain, stating your salary in euros?</span><span data-show-label="remote_freelancer">Do your client contracts allow you to work remotely from Spain?</span></legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="remoteAllowed" value="yes"> Yes</label>
+            <label class="choice"><input type="radio" name="remoteAllowed" value="no"> No</label>
+            <label class="choice"><input type="radio" name="remoteAllowed" value="unsure"> Not sure</label>
+          </div>
+        </fieldset>
       </div>
 
       <div class="inline-fields">
         <div class="field">
           <label for="income">Gross monthly income from work (€)</label>
           <p class="hint">Before tax. Convert from your currency.</p>
-          <input id="income" name="income" type="number" inputmode="numeric" min="0" step="50">
+          <input id="income" name="income" type="number" inputmode="numeric" min="0" step="1">
+          <div class="error hidden" data-err="income"></div>
         </div>
         <div class="field">
           <label for="savings">Savings and liquid assets (€)</label>
           <p class="hint">Optional.</p>
-          <input id="savings" name="savings" type="number" inputmode="numeric" min="0" step="500">
+          <input id="savings" name="savings" type="number" inputmode="numeric" min="0" step="1">
+          <div class="error hidden" data-err="savings"></div>
         </div>
       </div>
     </div>
@@ -174,7 +200,7 @@
         </div>
       </fieldset>
       <fieldset>
-        <legend>Do you have a criminal record in any country where you lived in the last 5 years?</legend>
+        <legend>Do you have a criminal record in Spain or in any country where you lived in the last 2 years?</legend>
         <div class="choices inline">
           <label class="choice"><input type="radio" name="criminal" value="none"> No</label>
           <label class="choice"><input type="radio" name="criminal" value="yes"> Yes</label>
@@ -211,50 +237,51 @@
       </fieldset>
       <div class="inline-fields">
         <div class="field">
-          <label for="children">Children</label>
-          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" value="0" style="max-width:120px">
+          <label for="children">Children under 18</label>
+          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="children"></div>
         </div>
         <div class="field">
-          <label for="parents">Dependent parents</label>
-          <input id="parents" name="parents" type="number" inputmode="numeric" min="0" max="4" value="0" style="max-width:120px">
+          <label for="adultChildren">Adult children who depend on you</label>
+          <input id="adultChildren" name="adultChildren" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="adultChildren"></div>
+        </div>
+        <div class="field">
+          <label for="parents">Parents who depend on you</label>
+          <input id="parents" name="parents" type="number" inputmode="numeric" min="0" max="4" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="parents"></div>
         </div>
       </div>
     </div>
 
     <!-- Step 5 -->
-    <div class="form-step" data-step="5" data-title="What matters to you">
-      <h2>What matters to you</h2>
+    <div class="form-step" data-step="5" data-title="Cover and timing">
+      <h2>Health cover, Social Security and timing</h2>
       <fieldset>
-        <legend>Languages you speak well enough to live in</legend>
-        <div class="choices inline" id="languages"></div>
-      </fieldset>
-      <fieldset>
-        <legend>Climate</legend>
-        <div class="choices inline">
-          <label class="choice"><input type="radio" name="climate" value="warm"> Warm</label>
-          <label class="choice"><input type="radio" name="climate" value="mild"> Mild</label>
-          <label class="choice"><input type="radio" name="climate" value="cold"> Cool or cold</label>
-          <label class="choice"><input type="radio" name="climate" value="any"> No preference</label>
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend>Important to you</legend>
+        <legend>Which health cover will you have in Spain?</legend>
         <div class="choices">
-          <label class="choice"><input type="checkbox" name="pr_safety"> Safety</label>
-          <label class="choice"><input type="checkbox" name="pr_cost"> Lower cost of living</label>
-          <label class="choice"><input type="checkbox" name="pr_eu"> Living in the European Union</label>
-          <label class="choice"><input type="checkbox" name="pr_english"> English as an official language</label>
+          <label class="choice"><input type="radio" name="insurance" value="ss"> Spanish Social Security <small>Because you or your employer will be registered there</small></label>
+          <label class="choice"><input type="radio" name="insurance" value="private"> Private health insurance with an insurer authorised in Spain <small>No co-payments or waiting periods; not travel insurance</small></label>
+          <label class="choice"><input type="radio" name="insurance" value="none"> Not arranged yet</label>
+          <label class="choice"><input type="radio" name="insurance" value="unsure"> Not sure</label>
         </div>
       </fieldset>
       <fieldset>
-        <legend>When do you want to move?</legend>
-        <div class="choices inline">
-          <label class="choice"><input type="radio" name="timeline" value="0-3"> Within 3 months</label>
-          <label class="choice"><input type="radio" name="timeline" value="3-6"> 3–6 months</label>
-          <label class="choice"><input type="radio" name="timeline" value="6-12"> 6–12 months</label>
-          <label class="choice"><input type="radio" name="timeline" value="12+"> Later</label>
+        <legend>How will your Social Security be covered?</legend>
+        <div class="choices">
+          <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="employer"> My employer (or my company) will register in Spanish Social Security</label>
+          <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="certificate"> I will keep my home-country cover with a certificate under an agreement with Spain</label>
+          <label class="choice" data-show="remote_freelancer"><input type="radio" name="socialSecurity" value="reta"> I will register in the Spanish self-employed scheme (RETA)</label>
+          <label class="choice"><input type="radio" name="socialSecurity" value="none"> None of these</label>
+          <label class="choice"><input type="radio" name="socialSecurity" value="unsure"> Not sure</label>
         </div>
       </fieldset>
+      <div class="field">
+        <label for="filingDate">When do you plan to apply?</label>
+        <p class="hint">Month and year. Income thresholds change when Spain's minimum wage changes, so we check against the rules in force then.</p>
+        <input id="filingDate" name="filingDate" type="month" style="max-width:200px">
+        <div class="error hidden" data-err="filingDate"></div>
+      </div>
       <p class="small muted">By continuing you confirm you understand the result is automated, preliminary information — not legal advice. See <a href="/terms">terms</a>.</p>
     </div>
 
@@ -270,8 +297,9 @@
 <footer class="site-footer">
   <div class="wrap cols">
     <div>
-      <p><strong>Crossing</strong> — plan your move abroad, step by step.</p>
+      <p><strong>Crossing</strong> — your case for Spain's residence for international remote workers, requirement by requirement.</p>
       <p class="small">Information, not legal advice. Automated results are preliminary until a qualified lawyer reviews them.</p>
+      <p class="small">Only the official legislation has legal force. Texts on Crossing, in any language, summarise it and may be out of date.</p>
     </div>
     <div>
       <ul>
@@ -281,7 +309,7 @@
         <li><a href="/terms">Terms</a></li>
         <li><a href="mailto:hello@crossing.express">hello@crossing.express</a></li>
       </ul>
-      <p class="small" style="margin-top:12px">Registered agent <a href="https://aiagentid.org/registry/v1/00000000000004.html" rel="noopener">aiid:00000000000004</a></p>
+      <p class="small" style="margin-top:12px">Crossing in the AI Agent ID registry: <a href="https://aiagentid.org/registry/v1/00000000000004.html" rel="noopener">aiid:00000000000004</a></p>
     </div>
   </div>
 </footer>

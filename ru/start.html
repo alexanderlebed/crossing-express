@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Начать дело — Crossing</title>
+<meta name="description" content="Ответьте на несколько вопросов, чтобы проверить, можете ли вы подать на ВНЖ для международных удалённых работников в Испании, и получите свои документы, шаги и вопросы для юриста.">
+<link rel="canonical" href="https://crossing.express/ru/start">
+<link rel="alternate" hreflang="en" href="https://crossing.express/start">
+<link rel="alternate" hreflang="es" href="https://crossing.express/es/start">
+<link rel="alternate" hreflang="ru" href="https://crossing.express/ru/start">
+<link rel="alternate" hreflang="x-default" href="https://crossing.express/start">
+<meta property="og:title" content="Начать дело — Crossing">
+<meta property="og:description" content="Ответьте на несколько вопросов, чтобы проверить, можете ли вы подать на ВНЖ для международных удалённых работников в Испании, и получите свои документы, шаги и вопросы для юриста.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://crossing.express/ru/start">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/common.js"></script>
+<script type="module" src="/assets/js/ui-start.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/ru">Crossing</a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Меню</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+        <a href="/ru/routes/spain-digital-nomad">Требования</a>
+        <a href="/ru/how-it-works">Как это работает</a>
+        <a href="/ru/case" data-if-case class="hidden">Мои дела</a>
+        <span class="lang-switch" aria-label="Язык"><a href="/start" hreflang="en" lang="en" title="English">EN</a> <a href="/es/start" hreflang="es" lang="es" title="Español">ES</a> <span aria-current="true" lang="ru">RU</span></span>
+        <a class="btn" href="/ru/start">Начать дело</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap"><p class="notice warn small" style="margin-top:16px">Эта страница переведена ИИ и ещё не проверена человеком. Если она расходится с английской версией, действует английская версия.</p></div>
+<div class="wrap read">
+  <h1>Ваша ситуация</h1>
+  <p class="muted">Для ВНЖ для международных удалённых работников в Испании. Пять коротких шагов. Ответы сохраняются в этом браузере по ходу заполнения. Если вы не уверены, выберите «Не уверен(а)» — мы отметим это как пункт, требующий проверки.</p>
+
+  <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="small muted" id="step-label" aria-live="polite"></p>
+
+  <form id="intake" novalidate>
+    <!-- Step 1 -->
+    <div class="form-step" data-step="1" data-title="О вас">
+      <h2>О вас</h2>
+      <div class="field">
+        <label for="cit1">Гражданство</label>
+        <select id="cit1" name="cit1" required></select>
+        <div class="error hidden" data-err="cit1">Пожалуйста, выберите гражданство.</div>
+      </div>
+      <div class="field">
+        <label for="cit2">Второе гражданство <span class="muted">(необязательно)</span></label>
+        <select id="cit2" name="cit2"></select>
+      </div>
+      <div class="field">
+        <label for="age">Возраст</label>
+        <input id="age" name="age" type="number" inputmode="numeric" min="16" max="100" step="1" style="max-width:120px">
+        <div class="error hidden" data-err="age"></div>
+      </div>
+      <div class="field">
+        <label for="residence">Страна, где вы живёте сейчас</label>
+        <select id="residence" name="residence" required></select>
+        <div class="error hidden" data-err="residence">Пожалуйста, выберите, где вы живёте сейчас.</div>
+      </div>
+      <fieldset>
+        <legend>Ваш статус там</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="residenceStatus" value="citizen"> Гражданин</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="permanent"> Постоянный житель</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="temporary"> Временный вид на жительство</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="visitor"> Гость / туристическое пребывание <small>Без визы или по краткосрочной визе, срок которой не истёк</small></label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="irregular"> Нет действующего статуса <small>Например, истёк срок визы или пребывания</small></label>
+        </div>
+      </fieldset>
+      <div class="field hidden" id="permit-type-field">
+        <label for="permitType">Тип разрешения</label>
+        <select id="permitType" name="permitType">
+          <option value="">Выберите…</option>
+          <option value="work">Разрешение на работу</option>
+          <option value="study">Учёба</option>
+          <option value="non_lucrative">ВНЖ без права работы (no lucrativa)</option>
+          <option value="other">Другое</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step" data-step="2" data-title="Работа и доход">
+      <h2>Работа и доход</h2>
+      <fieldset>
+        <legend>Как вы зарабатываете?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="work" value="remote_employee"> Сотрудник, работаю удалённо</label>
+          <label class="choice"><input type="radio" name="work" value="remote_freelancer"> Фрилансер или подрядчик, работаю удалённо</label>
+          <label class="choice"><input type="radio" name="work" value="business_owner"> У меня своя компания, и я работаю на неё удалённо</label>
+          <label class="choice"><input type="radio" name="work" value="local_employee"> Сотрудник на местном рабочем месте</label>
+          <label class="choice"><input type="radio" name="work" value="retired"> На пенсии, пенсия или пассивный доход</label>
+          <label class="choice"><input type="radio" name="work" value="student"> Студент</label>
+          <label class="choice"><input type="radio" name="work" value="not_working"> Сейчас не работаю</label>
+        </div>
+      </fieldset>
+
+      <div data-show="remote_employee business_owner" class="hidden">
+        <fieldset>
+          <legend>Где находится ваш работодатель (или ваша компания)?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="employerLocation" value="abroad"> За пределами Испании</label>
+            <label class="choice"><input type="radio" name="employerLocation" value="spain"> В Испании</label>
+            <label class="choice"><input type="radio" name="employerLocation" value="unknown"> Не уверен(а)</label>
+          </div>
+        </fieldset>
+      </div>
+      <div data-show="business_owner" class="hidden">
+        <fieldset>
+          <legend>Вы единственный владелец компании или контролируете её?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="owns100" value="yes"> Да</label>
+            <label class="choice"><input type="radio" name="owns100" value="no"> Нет</label>
+          </div>
+        </fieldset>
+      </div>
+      <div data-show="remote_freelancer" class="hidden">
+        <div class="field">
+          <label for="spanishShare">Доля вашей работы на испанские компании (%)</label>
+          <p class="hint">Укажите 0, если таких нет.</p>
+          <input id="spanishShare" name="spanishShare" type="number" inputmode="numeric" min="0" max="100" step="1" style="max-width:120px">
+          <div class="error hidden" data-err="spanishShare"></div>
+        </div>
+      </div>
+      <div data-show="remote_employee remote_freelancer business_owner" class="hidden">
+        <div class="field">
+          <label for="relationshipMonths">Сколько месяцев вы работаете с нынешним работодателем или клиентами</label>
+          <input id="relationshipMonths" name="relationshipMonths" type="number" inputmode="numeric" min="0" max="600" step="1" style="max-width:120px">
+          <div class="error hidden" data-err="relationshipMonths"></div>
+        </div>
+        <fieldset>
+          <legend>Работает ли ваш работодатель или основная компания-клиент не менее 1 года?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="companyAge" value="yes"> Да</label>
+            <label class="choice"><input type="radio" name="companyAge" value="no"> Нет</label>
+            <label class="choice"><input type="radio" name="companyAge" value="unknown"> Не уверен(а)</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Можно ли выполнять всю вашу работу удалённо, без физического присутствия где-либо?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="remoteOnly" value="yes"> Да</label>
+            <label class="choice"><input type="radio" name="remoteOnly" value="no"> Нет</label>
+            <label class="choice"><input type="radio" name="remoteOnly" value="unsure"> Не уверен(а)</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span data-show-label="remote_employee business_owner">Даст ли вам работодатель письмо, разрешающее работать удалённо из Испании, с указанием вашей зарплаты в евро?</span><span data-show-label="remote_freelancer">Разрешают ли ваши договоры с клиентами работать удалённо из Испании?</span></legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="remoteAllowed" value="yes"> Да</label>
+            <label class="choice"><input type="radio" name="remoteAllowed" value="no"> Нет</label>
+            <label class="choice"><input type="radio" name="remoteAllowed" value="unsure"> Не уверен(а)</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field">
+          <label for="income">Валовой ежемесячный доход от работы (€)</label>
+          <p class="hint">До вычета налогов. Пересчитайте из вашей валюты.</p>
+          <input id="income" name="income" type="number" inputmode="numeric" min="0" step="1">
+          <div class="error hidden" data-err="income"></div>
+        </div>
+        <div class="field">
+          <label for="savings">Сбережения и ликвидные активы (€)</label>
+          <p class="hint">Необязательно.</p>
+          <input id="savings" name="savings" type="number" inputmode="numeric" min="0" step="1">
+          <div class="error hidden" data-err="savings"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="form-step" data-step="3" data-title="Биография">
+      <h2>Биография</h2>
+      <fieldset>
+        <legend>Образование и опыт</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="qualification" value="degree"> Высшее образование, диплом профессионального учебного заведения или бизнес-школы</label>
+          <label class="choice"><input type="radio" name="qualification" value="experience"> Без диплома, но не менее 3 лет профессионального опыта</label>
+          <label class="choice"><input type="radio" name="qualification" value="neither"> Ни то, ни другое</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Является ли ваша профессия регулируемой? <small class="muted">(например, врач, юрист, архитектор, инженер)</small></legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="regulatedProfession" value="no"> Нет</label>
+          <label class="choice"><input type="radio" name="regulatedProfession" value="yes"> Да</label>
+          <label class="choice"><input type="radio" name="regulatedProfession" value="unknown"> Не уверен(а)</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Есть ли у вас судимость в Испании или в любой стране, где вы жили в последние 2 года?</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="criminal" value="none"> Нет</label>
+          <label class="choice"><input type="radio" name="criminal" value="yes"> Да</label>
+          <label class="choice"><input type="radio" name="criminal" value="unsure"> Не уверен(а)</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Были ли вы налоговым резидентом Испании в какой-либо из последних 5 лет?</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="no"> Нет</label>
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="yes"> Да</label>
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="unknown"> Не уверен(а)</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="form-step" data-step="4" data-title="Семья">
+      <h2>Кто переезжает с вами?</h2>
+      <fieldset>
+        <legend>Супруг(а) или партнёр</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="partner" value="no"> Нет</label>
+          <label class="choice"><input type="radio" name="partner" value="yes"> Да</label>
+        </div>
+      </fieldset>
+      <fieldset class="hidden" id="family-eu-field">
+        <legend>Является ли ваш(а) супруг(а) или партнёр гражданином ЕС, ЕЭЗ, Швейцарии или Испании?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="familyEU" value="no"> Нет</label>
+          <label class="choice"><input type="radio" name="familyEU" value="eu"> Да — гражданин ЕС, ЕЭЗ или Швейцарии</label>
+          <label class="choice"><input type="radio" name="familyEU" value="es"> Да — гражданин Испании</label>
+        </div>
+      </fieldset>
+      <div class="inline-fields">
+        <div class="field">
+          <label for="children">Дети до 18 лет</label>
+          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="children"></div>
+        </div>
+        <div class="field">
+          <label for="adultChildren">Взрослые дети на вашем иждивении</label>
+          <input id="adultChildren" name="adultChildren" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="adultChildren"></div>
+        </div>
+        <div class="field">
+          <label for="parents">Родители на вашем иждивении</label>
+          <input id="parents" name="parents" type="number" inputmode="numeric" min="0" max="4" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="parents"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="form-step" data-step="5" data-title="Страховка и сроки">
+      <h2>Медицинская страховка, социальное страхование и сроки</h2>
+      <fieldset>
+        <legend>Какая медицинская страховка будет у вас в Испании?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="insurance" value="ss"> Социальное страхование Испании (Seguridad Social) <small>Потому что вы или ваш работодатель будете там зарегистрированы</small></label>
+          <label class="choice"><input type="radio" name="insurance" value="private"> Частная медицинская страховка у страховщика, имеющего лицензию в Испании <small>Без доплат и периодов ожидания; не туристическая страховка</small></label>
+          <label class="choice"><input type="radio" name="insurance" value="none"> Пока не оформлена</label>
+          <label class="choice"><input type="radio" name="insurance" value="unsure"> Не уверен(а)</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Как будет обеспечено ваше социальное страхование?</legend>
+        <div class="choices">
+          <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="employer"> Мой работодатель (или моя компания) зарегистрируется в социальном страховании Испании</label>
+          <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="certificate"> Я сохраню страхование в своей стране по справке в рамках соглашения с Испанией</label>
+          <label class="choice" data-show="remote_freelancer"><input type="radio" name="socialSecurity" value="reta"> Я зарегистрируюсь в испанском режиме для самозанятых (RETA)</label>
+          <label class="choice"><input type="radio" name="socialSecurity" value="none"> Ничего из этого</label>
+          <label class="choice"><input type="radio" name="socialSecurity" value="unsure"> Не уверен(а)</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="filingDate">Когда вы планируете подать документы?</label>
+        <p class="hint">Месяц и год. Пороги дохода меняются вместе с минимальной зарплатой Испании (SMI), поэтому мы проверяем по правилам, действующим на тот момент.</p>
+        <input id="filingDate" name="filingDate" type="month" style="max-width:200px">
+        <div class="error hidden" data-err="filingDate"></div>
+      </div>
+      <p class="small muted">Продолжая, вы подтверждаете, что понимаете: результат — это автоматическая предварительная информация, а не юридическая консультация. См. <a href="/ru/terms">условия</a>.</p>
+    </div>
+
+    <div class="step-nav">
+      <button type="button" class="btn ghost" id="back">Назад</button>
+      <button type="button" class="btn" id="next">Далее</button>
+      <button type="submit" class="btn hidden" id="finish">Показать результаты</button>
+    </div>
+  </form>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap cols">
+    <div>
+      <p><strong>Crossing</strong> — ваше дело на ВНЖ для международных удалённых работников в Испании, требование за требованием.</p>
+      <p class="small">Это информация, а не юридическая консультация. Автоматические результаты предварительны, пока их не проверит квалифицированный юрист.</p>
+      <p class="small">Юридическую силу имеет только официальное законодательство. Тексты Crossing на любом языке лишь кратко его излагают и могут быть устаревшими.</p>
+    </div>
+    <div>
+      <ul>
+        <li><a href="/ru/how-it-works">Как это работает</a></li>
+        <li><a href="/ru/how-it-works#pricing">Цены</a></li>
+        <li><a href="/ru/privacy">Конфиденциальность</a></li>
+        <li><a href="/ru/terms">Условия</a></li>
+        <li><a href="mailto:hello@crossing.express">hello@crossing.express</a></li>
+      </ul>
+      <p class="small" style="margin-top:12px">Crossing в реестре AI Agent ID: <a href="https://aiagentid.org/registry/v1/00000000000004.html" rel="noopener">aiid:00000000000004</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

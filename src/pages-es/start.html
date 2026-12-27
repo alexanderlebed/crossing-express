@@ -1,0 +1,260 @@
+<!--
+title: Iniciar su expediente
+description: Responda a unas pocas preguntas para comprobar si puede solicitar en España la residencia para teletrabajo de carácter internacional, y obtenga sus documentos, trámites y preguntas para un abogado.
+scripts: /assets/js/ui-start.js
+-->
+<div class="wrap read">
+  <h1>Su situación</h1>
+  <p class="muted">Para la residencia para teletrabajo de carácter internacional en España. Cinco pasos breves. Las respuestas se guardan en este navegador a medida que avanza. Si tiene dudas, elija «No lo sé»: lo incluiremos como un punto pendiente de comprobación.</p>
+
+  <div class="progress" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="small muted" id="step-label" aria-live="polite"></p>
+
+  <form id="intake" novalidate>
+    <!-- Step 1 -->
+    <div class="form-step" data-step="1" data-title="Sus datos">
+      <h2>Sus datos</h2>
+      <div class="field">
+        <label for="cit1">Nacionalidad</label>
+        <select id="cit1" name="cit1" required></select>
+        <div class="error hidden" data-err="cit1">Indique su nacionalidad.</div>
+      </div>
+      <div class="field">
+        <label for="cit2">Segunda nacionalidad <span class="muted">(opcional)</span></label>
+        <select id="cit2" name="cit2"></select>
+      </div>
+      <div class="field">
+        <label for="age">Edad</label>
+        <input id="age" name="age" type="number" inputmode="numeric" min="16" max="100" step="1" style="max-width:120px">
+        <div class="error hidden" data-err="age"></div>
+      </div>
+      <div class="field">
+        <label for="residence">País en el que reside actualmente</label>
+        <select id="residence" name="residence" required></select>
+        <div class="error hidden" data-err="residence">Indique dónde reside actualmente.</div>
+      </div>
+      <fieldset>
+        <legend>Su situación en ese país</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="residenceStatus" value="citizen"> Nacional</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="permanent"> Residente permanente</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="temporary"> Autorización de residencia temporal</label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="visitor"> Estancia como visitante o turista <small>Sin visado o con un visado de corta duración que no ha caducado</small></label>
+          <label class="choice"><input type="radio" name="residenceStatus" value="irregular"> Sin situación regular vigente <small>Por ejemplo, un visado o una estancia caducados</small></label>
+        </div>
+      </fieldset>
+      <div class="field hidden" id="permit-type-field">
+        <label for="permitType">Tipo de autorización</label>
+        <select id="permitType" name="permitType">
+          <option value="">Seleccione…</option>
+          <option value="work">Autorización de trabajo</option>
+          <option value="study">Estudiante</option>
+          <option value="non_lucrative">Residencia no lucrativa (sin autorización para trabajar)</option>
+          <option value="other">Otra</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="form-step" data-step="2" data-title="Trabajo e ingresos">
+      <h2>Trabajo e ingresos</h2>
+      <fieldset>
+        <legend>¿Cómo obtiene sus ingresos?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="work" value="remote_employee"> Trabajador por cuenta ajena, en teletrabajo</label>
+          <label class="choice"><input type="radio" name="work" value="remote_freelancer"> Profesional autónomo o contratista, en teletrabajo</label>
+          <label class="choice"><input type="radio" name="work" value="business_owner"> Soy propietario de una empresa y trabajo para ella a distancia</label>
+          <label class="choice"><input type="radio" name="work" value="local_employee"> Trabajador por cuenta ajena en un centro de trabajo presencial</label>
+          <label class="choice"><input type="radio" name="work" value="retired"> Jubilado, pensión o rentas pasivas</label>
+          <label class="choice"><input type="radio" name="work" value="student"> Estudiante</label>
+          <label class="choice"><input type="radio" name="work" value="not_working"> Actualmente sin trabajo</label>
+        </div>
+      </fieldset>
+
+      <div data-show="remote_employee business_owner" class="hidden">
+        <fieldset>
+          <legend>¿Dónde está ubicado su empleador (o su empresa)?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="employerLocation" value="abroad"> Fuera de España</label>
+            <label class="choice"><input type="radio" name="employerLocation" value="spain"> En España</label>
+            <label class="choice"><input type="radio" name="employerLocation" value="unknown"> No lo sé</label>
+          </div>
+        </fieldset>
+      </div>
+      <div data-show="business_owner" class="hidden">
+        <fieldset>
+          <legend>¿Es usted el único propietario de la empresa o ejerce su control?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="owns100" value="yes"> Sí</label>
+            <label class="choice"><input type="radio" name="owns100" value="no"> No</label>
+          </div>
+        </fieldset>
+      </div>
+      <div data-show="remote_freelancer" class="hidden">
+        <div class="field">
+          <label for="spanishShare">Porcentaje de su trabajo para empresas españolas (%)</label>
+          <p class="hint">Indique 0 si no trabaja para ninguna.</p>
+          <input id="spanishShare" name="spanishShare" type="number" inputmode="numeric" min="0" max="100" step="1" style="max-width:120px">
+          <div class="error hidden" data-err="spanishShare"></div>
+        </div>
+      </div>
+      <div data-show="remote_employee remote_freelancer business_owner" class="hidden">
+        <div class="field">
+          <label for="relationshipMonths">Meses de relación con su empleador o clientes actuales</label>
+          <input id="relationshipMonths" name="relationshipMonths" type="number" inputmode="numeric" min="0" max="600" step="1" style="max-width:120px">
+          <div class="error hidden" data-err="relationshipMonths"></div>
+        </div>
+        <fieldset>
+          <legend>¿Su empleador o la empresa cliente principal lleva al menos 1 año en actividad?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="companyAge" value="yes"> Sí</label>
+            <label class="choice"><input type="radio" name="companyAge" value="no"> No</label>
+            <label class="choice"><input type="radio" name="companyAge" value="unknown"> No lo sé</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>¿Puede realizar la totalidad de su trabajo a distancia, sin presencia física en ningún lugar?</legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="remoteOnly" value="yes"> Sí</label>
+            <label class="choice"><input type="radio" name="remoteOnly" value="no"> No</label>
+            <label class="choice"><input type="radio" name="remoteOnly" value="unsure"> No lo sé</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend><span data-show-label="remote_employee business_owner">¿Le facilitará su empleador una carta que le autorice a teletrabajar desde España y en la que conste su salario en euros?</span><span data-show-label="remote_freelancer">¿Le permiten sus contratos con clientes trabajar a distancia desde España?</span></legend>
+          <div class="choices inline">
+            <label class="choice"><input type="radio" name="remoteAllowed" value="yes"> Sí</label>
+            <label class="choice"><input type="radio" name="remoteAllowed" value="no"> No</label>
+            <label class="choice"><input type="radio" name="remoteAllowed" value="unsure"> No lo sé</label>
+          </div>
+        </fieldset>
+      </div>
+
+      <div class="inline-fields">
+        <div class="field">
+          <label for="income">Ingresos brutos mensuales procedentes del trabajo (€)</label>
+          <p class="hint">Antes de impuestos. Convierta el importe desde su moneda.</p>
+          <input id="income" name="income" type="number" inputmode="numeric" min="0" step="1">
+          <div class="error hidden" data-err="income"></div>
+        </div>
+        <div class="field">
+          <label for="savings">Ahorros y activos líquidos (€)</label>
+          <p class="hint">Opcional.</p>
+          <input id="savings" name="savings" type="number" inputmode="numeric" min="0" step="1">
+          <div class="error hidden" data-err="savings"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="form-step" data-step="3" data-title="Antecedentes">
+      <h2>Antecedentes</h2>
+      <fieldset>
+        <legend>Formación y experiencia</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="qualification" value="degree"> Título universitario, de formación profesional o de escuela de negocios</label>
+          <label class="choice"><input type="radio" name="qualification" value="experience"> Sin título, pero con al menos 3 años de experiencia profesional</label>
+          <label class="choice"><input type="radio" name="qualification" value="neither"> Ninguna de las dos</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Ejerce una profesión regulada? <small class="muted">(p. ej., médico, abogado, arquitecto, ingeniero)</small></legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="regulatedProfession" value="no"> No</label>
+          <label class="choice"><input type="radio" name="regulatedProfession" value="yes"> Sí</label>
+          <label class="choice"><input type="radio" name="regulatedProfession" value="unknown"> No lo sé</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Tiene antecedentes penales en España o en algún país en el que haya residido en los últimos 2 años?</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="criminal" value="none"> No</label>
+          <label class="choice"><input type="radio" name="criminal" value="yes"> Sí</label>
+          <label class="choice"><input type="radio" name="criminal" value="unsure"> No lo sé</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Ha sido residente fiscal en España en alguno de los últimos 5 años?</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="no"> No</label>
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="yes"> Sí</label>
+          <label class="choice"><input type="radio" name="spainTaxResident5y" value="unknown"> No lo sé</label>
+        </div>
+      </fieldset>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="form-step" data-step="4" data-title="Familia">
+      <h2>¿Quién se traslada con usted?</h2>
+      <fieldset>
+        <legend>Cónyuge o pareja</legend>
+        <div class="choices inline">
+          <label class="choice"><input type="radio" name="partner" value="no"> No</label>
+          <label class="choice"><input type="radio" name="partner" value="yes"> Sí</label>
+        </div>
+      </fieldset>
+      <fieldset class="hidden" id="family-eu-field">
+        <legend>¿Es su cónyuge o pareja nacional de la UE, del EEE, de Suiza o de España?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="familyEU" value="no"> No</label>
+          <label class="choice"><input type="radio" name="familyEU" value="eu"> Sí: nacional de la UE, del EEE o de Suiza</label>
+          <label class="choice"><input type="radio" name="familyEU" value="es"> Sí: nacional español</label>
+        </div>
+      </fieldset>
+      <div class="inline-fields">
+        <div class="field">
+          <label for="children">Hijos menores de 18 años</label>
+          <input id="children" name="children" type="number" inputmode="numeric" min="0" max="15" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="children"></div>
+        </div>
+        <div class="field">
+          <label for="adultChildren">Hijos mayores de edad a su cargo</label>
+          <input id="adultChildren" name="adultChildren" type="number" inputmode="numeric" min="0" max="10" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="adultChildren"></div>
+        </div>
+        <div class="field">
+          <label for="parents">Ascendientes (padres) a su cargo</label>
+          <input id="parents" name="parents" type="number" inputmode="numeric" min="0" max="4" step="1" value="0" style="max-width:120px">
+          <div class="error hidden" data-err="parents"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="form-step" data-step="5" data-title="Cobertura y plazos">
+      <h2>Cobertura sanitaria, Seguridad Social y plazos</h2>
+      <fieldset>
+        <legend>¿Qué cobertura sanitaria tendrá en España?</legend>
+        <div class="choices">
+          <label class="choice"><input type="radio" name="insurance" value="ss"> Seguridad Social española <small>Porque usted o su empleador estarán dados de alta en ella</small></label>
+          <label class="choice"><input type="radio" name="insurance" value="private"> Seguro médico privado con una aseguradora autorizada para operar en España <small>Sin copagos ni periodos de carencia; no un seguro de viaje</small></label>
+          <label class="choice"><input type="radio" name="insurance" value="none"> Todavía no contratada</label>
+          <label class="choice"><input type="radio" name="insurance" value="unsure"> No lo sé</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>¿Cómo estará cubierta su Seguridad Social?</legend>
+        <div class="choices">
+          <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="employer"> Mi empleador (o mi empresa) se inscribirá en la Seguridad Social española</label>
+          <label class="choice" data-show="remote_employee business_owner"><input type="radio" name="socialSecurity" value="certificate"> Mantendré la cobertura de mi país de origen con un certificado conforme a un convenio con España</label>
+          <label class="choice" data-show="remote_freelancer"><input type="radio" name="socialSecurity" value="reta"> Me daré de alta en el régimen español de trabajadores autónomos (RETA)</label>
+          <label class="choice"><input type="radio" name="socialSecurity" value="none"> Ninguna de estas opciones</label>
+          <label class="choice"><input type="radio" name="socialSecurity" value="unsure"> No lo sé</label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="filingDate">¿Cuándo prevé presentar la solicitud?</label>
+        <p class="hint">Mes y año. Los umbrales de ingresos cambian cuando se modifica el salario mínimo interprofesional (SMI) en España, por lo que realizamos la comprobación conforme a las normas vigentes en esa fecha.</p>
+        <input id="filingDate" name="filingDate" type="month" style="max-width:200px">
+        <div class="error hidden" data-err="filingDate"></div>
+      </div>
+      <p class="small muted">Al continuar, usted confirma que entiende que el resultado es información automatizada y preliminar, y que no constituye asesoramiento jurídico. Consulte las <a href="/es/terms">condiciones de uso</a>.</p>
+    </div>
+
+    <div class="step-nav">
+      <button type="button" class="btn ghost" id="back">Atrás</button>
+      <button type="button" class="btn" id="next">Siguiente</button>
+      <button type="submit" class="btn hidden" id="finish">Ver mis resultados</button>
+    </div>
+  </form>
+</div>

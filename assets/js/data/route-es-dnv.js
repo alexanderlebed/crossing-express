@@ -3,6 +3,8 @@
 // Research notes with quotes: docs/research/spain-dnv-sources.md
 // Do not edit a figure without re-checking the cited source and updating LAST_VERIFIED.
 
+import { entryAt, entryNext, valueAt } from "./versioned.js";
+
 export const LAST_VERIFIED = "2026-12-27";
 
 export const SOURCES = {
@@ -78,6 +80,18 @@ export const SOURCES = {
     url: "https://www.exteriores.gob.es/Consulados/houston/en/ServiciosConsulares/Paginas/Consular/TELEWORK-Visa-(Digital-Nomad-Visa)-.aspx",
     publisher: "Ministerio de Asuntos Exteriores",
   },
+  consulates: {
+    short: "Embassies and consulates",
+    title: "Directory of Spanish embassies and consulates — find the one for your place of residence",
+    url: "https://www.exteriores.gob.es/es/EmbajadasConsulados/Paginas/index.aspx",
+    publisher: "Ministerio de Asuntos Exteriores",
+  },
+  visaCode: {
+    short: "Visa Code art. 22",
+    title: "Regulation (EC) 810/2009 (Visa Code), art. 22 — prior consultation of other Schengen states",
+    url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009R0810",
+    publisher: "European Union",
+  },
   tax: {
     short: "Agencia Tributaria",
     title: "Special regime for workers moving to Spain (art. 93 LIRPF) — AEAT summary",
@@ -97,24 +111,18 @@ export const SOURCES = {
 // 2,442 € for 2026 (Embassy in Hanoi table, Consulate in Houston). No official source uses
 // annual ÷ 12, which is shown only as a safety margin. See docs/research/spain-dnv-reverify-2026-12-27.md
 export const SMI_TABLE = [
-  { year: 2026, from: "2026-01-01", monthly: 1221, annual: 17094, source: "smi" },
-  { year: 2027, from: "2027-01-01", monthly: 1286, annual: 18004, source: "smi2027" },
+  { year: 2026, from: "2026-01-01", monthly: 1221, annual: 17094, source: "smi", verified: "2026-12-27" },
+  { year: 2027, from: "2027-01-01", monthly: 1286, annual: 18004, source: "smi2027", verified: "2026-12-27" },
 ];
+// The same table as a versioned series (see versioned.js): add next year's decree as a new row.
+export const SMI_SERIES = SMI_TABLE.map((r) => ({ from: r.from, value: r, source: r.source, verified: r.verified }));
 
-const isoDay = (d) => (d instanceof Date ? d : new Date(d || Date.now())).toISOString().slice(0, 10);
-
-export function smiFor(date) {
-  const day = isoDay(date);
-  let cur = SMI_TABLE[0];
-  for (const r of SMI_TABLE) if (r.from <= day) cur = r;
-  return cur;
-}
+export function smiFor(date) { return entryAt(SMI_SERIES, date).value; }
 
 // The next SMI if it is already published and takes effect within `days` days.
 export function upcomingSmi(date, days = 90) {
-  const day = isoDay(date);
-  const limit = isoDay(new Date(new Date(day).getTime() + days * 864e5));
-  return SMI_TABLE.find((r) => r.from > day && r.from <= limit) || null;
+  const e = entryNext(SMI_SERIES, date, days);
+  return e ? e.value : null;
 }
 
 // Back-compat constants (current year at load time).
@@ -135,9 +143,55 @@ export const VALIDITY = {
 // ("toda la vigencia de la autorización" — UGE-CE documentation list).
 export const SAVINGS_MONTHS = { consulate: VALIDITY.visaMonths, inSpain: VALIDITY.permitMonths };
 
-export const FEES = {
-  ugeInitialEUR: 73.26, // UGE FAQ Q20 — per applicant, also each family member
+// Fee 790-038 for an initial UGE-CE application, per applicant and per family member (UGE FAQ Q20).
+export const UGE_FEE_SERIES = [{ from: "2026-04-01", value: 73.26, source: "faq", verified: "2026-12-27" }];
+export const ugeFee = (date) => valueAt(UGE_FEE_SERIES, date);
+export const FEES = { ugeInitialEUR: ugeFee() }; // back-compat
+
+// Legal decision deadlines (working days).
+export const DEADLINE_SERIES = {
+  consulateWorkingDays: [{ from: "2022-12-23", value: 10, source: "law", verified: "2026-12-27" }], // art. 75.5
+  ugeWorkingDays: [{ from: "2022-12-23", value: 20, source: "law", verified: "2026-12-27" }], // art. 76.1 + Ley 39/2015 art. 30.2
 };
+
+// ---------------------------------------------------------------------------
+// Status of each rule, kept apart from the logic that applies it.
+//   ai_prepared     — written by an AI from official material, not matched line by line to the source text
+//   source_checked  — matched to the official source text on `checked` (by `checkedBy`)
+//   lawyer_reviewed — confirmed by a named lawyer on a date (requires `lawyer: { name, bar, date }`)
+// `reviewBy` is the date by which the rule must be checked again (SMI-based rules expire with the year).
+// No rule is lawyer_reviewed yet: no lawyer is connected to Crossing.
+// ---------------------------------------------------------------------------
+export const RULE_STATUSES = ["ai_prepared", "source_checked", "lawyer_reviewed"];
+const AI = "Claude (AI), not a lawyer";
+const SC = (sources, reviewBy = "2027-06-27") => ({ status: "source_checked", checked: "2026-12-27", checkedBy: AI, sources, reviewBy, lawyer: null });
+const AP = (sources, reviewBy = "2027-06-27", note = "") => ({ status: "ai_prepared", checked: "2026-12-27", checkedBy: AI, sources, reviewBy, lawyer: null, note });
+export const RULES = {
+  nationality: SC(["law", "faq"]),
+  remote: SC(["law", "faq"]),
+  "foreign-employer": SC(["law", "faq"]),
+  relationship: SC(["law", "docsMain"]),
+  "company-age": SC(["law"]),
+  "remote-permission": SC(["docsMain"]),
+  qualification: SC(["law", "docsMain"]),
+  income: SC(["docsMain", "faq", "smi", "smi2027"], "2027-12-31"),
+  savings: AP(["docsMain"], "2027-06-27", "How savings are assessed, and whether a shorter validity can be requested, is not published."),
+  criminal: SC(["law", "docsMain"]),
+  "legal-stay": SC(["law"]),
+  "filing-place": AP(["consulates", "consulate"], "2027-06-27", "Consulates set their own rules on who may apply where."),
+  insurance: SC(["faq", "docsMain"]),
+  "social-security": SC(["faq", "docsMain"]),
+  family: SC(["law", "docsFamily", "faq"]),
+  "fee-uge": SC(["faq"], "2027-03-31"),
+  deadlines: SC(["law", "visaCode", "procedure"]),
+};
+export function ruleFor(id) { return RULES[id] || null; }
+// A rule may claim lawyer review only with a name, a bar membership and a date.
+export function validRule(r) {
+  if (!r || !RULE_STATUSES.includes(r.status)) return false;
+  if (r.status === "lawyer_reviewed") return !!(r.lawyer && r.lawyer.name && r.lawyer.bar && /^\d{4}-\d{2}-\d{2}$/.test(r.lawyer.date || ""));
+  return r.lawyer == null && /^\d{4}-\d{2}-\d{2}$/.test(r.checked) && Array.isArray(r.sources) && r.sources.length > 0;
+}
 
 export const ROUTE = {
   id: "es-dnv",
@@ -212,7 +266,7 @@ export const ROUTE = {
       id: "criminal",
       title: "No criminal record",
       detail:
-        "By law and for the UGE-CE: criminal record certificates from every country where you lived in the last 2 years, plus a sworn declaration covering the last 5 years. Only offences that are crimes under Spanish law count. Some consulates (for example Houston and New York) ask for certificates covering 5 years. Minors coming as family members do not need one.",
+        "By law: no criminal record in Spain or in the countries where you lived in the last 2 years, for offences that are crimes under Spanish law, plus a sworn declaration covering the last 5 years. A record does not automatically rule you out — a lawyer must assess it. Some consulates (for example Houston and New York) ask for certificates covering 5 years. Minors coming as family members do not need one.",
       sources: ["law", "faq", "consulate"],
     },
     {
@@ -221,6 +275,13 @@ export const ROUTE = {
       detail:
         "You cannot be in Spain irregularly. Applications from inside Spain require a regular stay (for example a visa-free or visa stay that has not expired). Holders of a non-lucrative residence permit cannot switch; students with a stay that allows work can switch only if they have been registered in Spanish Social Security since the remote work began.",
       sources: ["law"],
+    },
+    {
+      id: "filing-place",
+      title: "Apply where you are allowed to",
+      detail:
+        "From abroad, you apply at the Spanish consulate for the place where you legally reside; consulates generally do not accept applications from visitors or people without legal status in their district. From inside Spain, you must be staying legally.",
+      sources: ["law", "consulates", "consulate"],
     },
     {
       id: "insurance",
@@ -236,17 +297,25 @@ export const ROUTE = {
         "Registration is mandatory. Employees: the foreign company registers in Spanish Social Security, unless a bilateral or international agreement applies and your home institution issues a certificate covering telework from Spain. Freelancers must register in the Spanish self-employed scheme (RETA).",
       sources: ["faq", "docsMain"],
     },
+    {
+      id: "family",
+      title: "Family members who come with you",
+      detail:
+        "Spouse or registered partner, children under 18, and adult children or parents who depend on you financially. Adult children and parents must prove economic dependency. Family members of EU or Spanish citizens may fall under a different regime.",
+      sources: ["law", "docsFamily", "faq"],
+    },
   ],
   paths: {
     consulate: {
       title: "Apply from abroad: telework visa at a Spanish consulate",
       validity: "Up to 1 year",
-      decision: "10 working days by law; may be extended if an interview or more documents are requested",
+      decision: "10 working days by law (art. 75.5 Ley 14/2013); longer only when the application is subject to prior consultation of other Schengen states under art. 22 of the Visa Code. In practice consulates may also ask for an interview or more documents",
       notes: [
-        "Apply at the Spanish consulate responsible for your place of residence. Document lists and fees vary by consulate — check your consulate's own page.",
+        "Apply at the Spanish consulate responsible for the place where you legally reside. Consulates generally accept applications only from people legally resident in their district.",
+        "Each consulate publishes its own document list, visa form and fee, and some ask for more than the general rules (for example certificates covering 5 years, a NIE or proof of Social Security registration). Find yours in the official directory.",
         "The visa allows you to live and work remotely in Spain. Within 60 calendar days before it expires, you can apply for the 3-year residence permit from Spain.",
       ],
-      sources: ["law", "consulate", "faq"],
+      sources: ["law", "visaCode", "consulates", "consulate", "faq"],
     },
     inSpain: {
       title: "Apply from Spain: residence permit with the UGE-CE",
@@ -264,9 +333,11 @@ export const ROUTE = {
   },
   documents: {
     common: [
-      { id: "form", title: "Application form (MI-T for UGE filing; consulates use the national visa form)", sources: ["docsMain"] },
+      { id: "form-uge", paths: ["inSpain"], title: "Application form MI-T, signed", sources: ["docsMain", "filing"] },
+      { id: "form-visa", paths: ["consulate"], title: "National visa application form, as published by your consulate", sources: ["consulates", "consulate"] },
       { id: "passport", title: "Copy of your full passport (all pages)", sources: ["docsMain"] },
-      { id: "fee", title: "Fee form 790 code 038 and proof of payment (UGE: 73.26 € per applicant)", sources: ["faq", "fee"] },
+      { id: "fee-uge", paths: ["inSpain"], title: "Fee form 790 code 038 and proof of payment (73.26 € per applicant)", sources: ["faq", "fee"] },
+      { id: "fee-visa", paths: ["consulate"], title: "Visa fee, as set by your consulate (it depends on your nationality)", sources: ["consulates", "consulate"] },
       { id: "cv", title: "CV (simple translation is enough)", sources: ["docsMain"] },
       { id: "qualification", title: "Degree certificate, or proof of 3 years' experience (employment record and employer certificates)", sources: ["docsMain"] },
       { id: "criminal", title: "Criminal record certificates (last 2 years, every country of residence) and a sworn declaration for 5 years — legalised or apostilled, with sworn translation", sources: ["law", "docsMain"] },
@@ -290,7 +361,8 @@ export const ROUTE = {
     ],
     family: [
       { id: "family-link", title: "Marriage or partnership certificate, children's birth certificates — legalised or apostilled, with sworn translation", sources: ["docsFamily"] },
-      { id: "family-forms", title: "Form MI-F and fee 790-038 for each family member", sources: ["docsFamily", "faq"] },
+      { id: "family-forms-uge", paths: ["inSpain"], title: "Form MI-F and fee 790-038 for each family member", sources: ["docsFamily", "faq"] },
+      { id: "family-forms-visa", paths: ["consulate"], title: "A visa application and fee for each family member, as set by your consulate", sources: ["consulates", "consulate"] },
       { id: "family-dependency", title: "For adult children or parents: proof of economic dependency", sources: ["docsFamily", "law"] },
     ],
   },
@@ -312,7 +384,7 @@ export const ROUTE = {
     "We found no official statement on whether years on this permit count towards long-term residence or citizenship.",
     "Real processing times vary and are not published.",
   ],
-  sourceKeys: ["law", "faq", "docsMain", "docsFamily", "uge", "filing", "fee", "smi", "smi2027", "consulateTable", "consulate", "procedure", "tax"],
+  sourceKeys: ["law", "faq", "docsMain", "docsFamily", "uge", "filing", "fee", "smi", "smi2027", "consulateTable", "consulates", "consulate", "visaCode", "procedure", "tax"],
 };
 
 export function shareFor(familyMembers) {

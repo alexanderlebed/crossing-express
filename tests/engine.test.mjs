@@ -10,6 +10,7 @@ const base = {
   work: "remote_employee", employerLocation: "abroad", relationshipMonths: 14, companyAge: "yes",
   qualification: "degree", income: 4000, savings: 10000, partner: false, children: 0, parents: 0,
   criminal: "none", languages: ["en"], climate: "warm", priorities: { safety: true, cost: true },
+  remoteOnly: "yes", remoteAllowed: "yes", insurance: "private", socialSecurity: "employer",
 };
 
 test("income thresholds follow 200% / +75% / +25% of the monthly SMI 2026 (1,221 €)", () => {
@@ -63,11 +64,14 @@ test("income between this year's and next year's threshold needs confirmation ne
   assert.equal(evaluateSpainDNV({ ...base, income: 2500, savings: 0 }, Y2027).status, "not_eligible");
 });
 
-test("savings must cover the gap for the whole validity: 12 months by visa, 36 from Spain", () => {
+test("savings top up income; a partial cover goes to a lawyer, never a hard verdict (audit 8, 18, 19)", () => {
   const p = { ...base, income: 2000, savings: 6000 }; // gap 442 × 12 = 5,304
   assert.equal(evaluateSpainDNV(p, MID_2026).status, "possible");
-  const inSpain = { ...p, residence: "ES", residenceStatus: "visitor" }; // 442 × 36 = 15,912
-  assert.equal(evaluateSpainDNV(inSpain, MID_2026).status, "not_eligible");
+  const inSpain = { ...p, residence: "ES", residenceStatus: "visitor" }; // 442 × 36 = 15,912 > 6,000
+  const r = evaluateSpainDNV(inSpain, MID_2026);
+  assert.equal(r.status, "possible");
+  assert.match(r.checks.find((c) => c.id === "income").note, /about 13 months/);
+  assert.equal(evaluateSpainDNV({ ...p, savings: 0 }, MID_2026).status, "not_eligible");
   assert.equal(evaluateSpainDNV({ ...base, income: 0, savings: 500000 }, MID_2026).status, "not_eligible");
 });
 
@@ -80,13 +84,14 @@ test("EU or Spanish family links and student switching become lawyer questions",
 });
 
 test("adding the optional familyEU field does not change hashes of older cases", () => {
-  assert.equal(factsHash(base), factsHash({ ...base, familyEU: null }));
-  assert.notEqual(factsHash(base), factsHash({ ...base, familyEU: "eu" }));
+  const withPartner = { ...base, partner: true };
+  assert.equal(factsHash(withPartner), factsHash({ ...withPartner, familyEU: null }));
+  assert.notEqual(factsHash(withPartner), factsHash({ ...withPartner, familyEU: "eu" }));
 });
 
 test("family raises the threshold", () => {
   const single = evaluateSpainDNV({ ...base, income: 3000 }, MID_2026);
-  const family = evaluateSpainDNV({ ...base, income: 3000, partner: true, children: 2 }, MID_2026);
+  const family = evaluateSpainDNV({ ...base, income: 3000, savings: 0, partner: true, children: 2 }, MID_2026);
   assert.equal(single.status, "likely");
   assert.equal(family.status, "not_eligible");
 });

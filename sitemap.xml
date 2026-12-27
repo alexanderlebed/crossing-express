@@ -5,7 +5,17 @@
   <url><loc>https://crossing.express/privacy</loc></url>
   <url><loc>https://crossing.express/start</loc></url>
   <url><loc>https://crossing.express/terms</loc></url>
+  <url><loc>https://crossing.express/es/how-it-works</loc></url>
+  <url><loc>https://crossing.express/es</loc></url>
+  <url><loc>https://crossing.express/es/privacy</loc></url>
+  <url><loc>https://crossing.express/es/start</loc></url>
+  <url><loc>https://crossing.express/es/terms</loc></url>
+  <url><loc>https://crossing.express/ru/how-it-works</loc></url>
+  <url><loc>https://crossing.express/ru</loc></url>
+  <url><loc>https://crossing.express/ru/privacy</loc></url>
+  <url><loc>https://crossing.express/ru/start</loc></url>
+  <url><loc>https://crossing.express/ru/terms</loc></url>
   <url><loc>https://crossing.express/routes/spain-digital-nomad</loc></url>
-  <url><loc>https://crossing.express/countries</loc></url>
-  <url><loc>https://crossing.express/routes</loc></url>
+  <url><loc>https://crossing.express/es/routes/spain-digital-nomad</loc></url>
+  <url><loc>https://crossing.express/ru/routes/spain-digital-nomad</loc></url>
 </urlset>

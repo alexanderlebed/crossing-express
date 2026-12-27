@@ -6,11 +6,13 @@
     { "source": "/svi-scan(.html)?", "destination": "/start", "permanent": true },
     { "source": "/assistant(.html)?", "destination": "/start", "permanent": true },
     { "source": "/svi-tool(.html)?", "destination": "/start", "permanent": true },
-    { "source": "/(svi-ranking|svi-map|svi-explorer|svi-observatory|svi-compare|svi-spain|svi-crisis-monitor|sovereign-index|country|country-router|country-template|dashboard|mobility-dashboard)(.html)?", "destination": "/countries", "permanent": true },
-    { "source": "/country-:name.html", "destination": "/countries", "permanent": true },
+    { "source": "/(svi-ranking|svi-map|svi-explorer|svi-observatory|svi-compare|svi-spain|svi-crisis-monitor|sovereign-index|country|country-router|country-template|dashboard|mobility-dashboard)(.html)?", "destination": "/", "permanent": true },
+    { "source": "/country-:name.html", "destination": "/", "permanent": true },
     { "source": "/(svi|methodology|conceptual-framework|srim-core-vectors|srim-diagram|srim-document-system|doctrine|principles|charter|council|institute|identity|origin|research|paper-01)(.html)?", "destination": "/how-it-works#method", "permanent": true },
     { "source": "/(purchase|report|sovereign|lab|portal)(.html)?", "destination": "/how-it-works#pricing", "permanent": true },
     { "source": "/about(.html)?", "destination": "/how-it-works", "permanent": true },
+    { "source": "/(countries|routes)(.html)?", "destination": "/routes/spain-digital-nomad", "permanent": false },
+    { "source": "/pricing(.html)?", "destination": "/how-it-works#pricing", "permanent": false },
     { "source": "/api/:path*", "destination": "/", "permanent": false }
   ],
   "headers": [

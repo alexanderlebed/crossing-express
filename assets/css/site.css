@@ -44,7 +44,7 @@ small, .small { font-size: .875rem; }
 .muted { color: var(--muted); }
 .lead { font-size: 1.2rem; color: var(--ink-2); max-width: 40em; }
 .eyebrow { font: 600 .78rem/1 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .9rem; }
-.skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 10; }
+.skip { position: absolute; inset-inline-start: -999px; } .skip:focus { inset-inline-start: 12px; top: 12px; background: #fff; padding: 8px 12px; z-index: 10; }
 
 .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 24px; }
 .read { max-width: var(--read); }
@@ -56,11 +56,11 @@ section { margin: 0 0 56px; }
 .site-header .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
 .brand { font: 600 1.15rem/1 var(--serif); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
 .brand span { color: var(--muted); font-weight: 400; }
-.nav { display: flex; gap: 20px; margin-left: auto; align-items: center; }
+.nav { display: flex; gap: 20px; margin-inline-start: auto; align-items: center; }
 .nav a { color: var(--ink-2); text-decoration: none; font-size: .95rem; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
 .nav .btn { color: var(--accent-ink); text-decoration: none; }
-.menu-toggle { display: none; margin-left: auto; background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; font: inherit; color: var(--ink); }
+.menu-toggle { display: none; margin-inline-start: auto; background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; font: inherit; color: var(--ink); }
 @media (max-width: 760px) {
   .menu-toggle { display: block; }
   .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 24px 16px; }
@@ -121,7 +121,7 @@ section { margin: 0 0 56px; }
 .chip.demo { background: #2a2a2a; color: #fff; letter-spacing: .04em; }
 
 /* Notice */
-.notice { border-left: 3px solid var(--info); background: var(--info-soft); padding: 14px 18px; border-radius: 0 10px 10px 0; color: var(--ink-2); }
+.notice { border-inline-start: 3px solid var(--info); background: var(--info-soft); padding: 14px 18px; border-start-end-radius: 10px; border-end-end-radius: 10px; color: var(--ink-2); }
 .notice.warn { border-color: var(--warn); background: var(--warn-soft); }
 .notice.bad { border-color: var(--bad); background: var(--bad-soft); }
 .notice.ok { border-color: var(--ok); background: var(--ok-soft); }
@@ -150,12 +150,12 @@ section { margin: 0 0 56px; }
 .src { font-size: .8rem; color: var(--muted); }
 .src a { color: var(--muted); }
 
-ol.plain, ul.plain { padding-left: 1.2em; } ol.plain li, ul.plain li { margin-bottom: .5em; }
+ol.plain, ul.plain { padding-inline-start: 1.2em; } ol.plain li, ul.plain li { margin-bottom: .5em; }
 
 /* Tables */
 .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th, td { text-align: start; padding: 12px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { font-weight: 600; color: var(--ink-2); font-size: .85rem; background: #faf9f6; white-space: nowrap; }
 tr:last-child td { border-bottom: 0; }
 td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -166,7 +166,7 @@ td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .country-row summary::-webkit-details-marker { display: none; }
 .country-row summary .name { font-weight: 600; }
 .country-row .why { padding: 0 4px 16px; color: var(--ink-2); font-size: .95rem; }
-.country-row .why ul { margin: 0 0 8px; padding-left: 1.1em; }
+.country-row .why ul { margin: 0 0 8px; padding-inline-start: 1.1em; }
 .plus { color: var(--ok); } .minus { color: var(--bad); }
 @media (max-width: 600px) { .country-row summary { grid-template-columns: 1fr; gap: 6px; } }
 
@@ -222,8 +222,14 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
   section { margin: 0 0 8pt; break-inside: avoid; }
   h1 { font-size: 16pt; margin: 0 0 2pt; } h2 { font-size: 11pt; margin: 0 0 3pt; } h3 { font-size: 9.5pt; }
   .panel, .verdict { border: 0; padding: 0; }
-  .print-plan { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 14pt; }
-  .print-plan ol, .print-plan ul { margin: 0; padding-left: 12pt; }
+  .print-plan { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8pt 14pt; }
+  .print-plan > div { min-width: 0; }
+  .print-facts { width: 100%; min-width: 0; font-size: 8pt; border-collapse: collapse; }
+  .print-facts th, .print-facts td { padding: 1.5pt 4pt 1.5pt 0; background: none; border-bottom: .5pt solid #ddd; font-weight: normal; }
+  .print-facts th { color: #555; width: 45%; white-space: normal; }
+  .print-facts td.muted { color: #777; font-size: 7pt; }
+  .print-only > .notice, main > .wrap > .notice { font-size: 7.5pt; padding: 3pt 6pt; margin: 0 0 6pt; }
+  .print-plan ol, .print-plan ul { margin: 0; padding-inline-start: 12pt; }
   .print-plan li { margin: 0 0 2pt; }
   .screen-only { display: none !important; }
   a { color: inherit; text-decoration: none; }
@@ -236,3 +242,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
   .chip { white-space: normal; }
   .country-row summary > * { min-width: 0; justify-self: start; }
 }
+
+/* Language switch */
+.lang-switch { display: inline-flex; gap: 8px; font-size: .9em; color: var(--ink-3, #666); }
+.lang-switch a { text-decoration: none; }
+.lang-switch [aria-current] { color: var(--ink); font-weight: 600; }
+/* Numbers, codes and IDs stay left-to-right inside right-to-left text */
+[dir="rtl"] .num, [dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
