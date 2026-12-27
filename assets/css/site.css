@@ -69,9 +69,11 @@ section { margin: 0 0 56px; }
 .nav a { color: var(--ink-2); text-decoration: none; font-size: .95rem; }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--ink); text-decoration: underline; }
 .nav .btn { color: var(--accent-ink); text-decoration: none; }
-.menu-toggle { display: none; margin-inline-start: auto; background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; font: inherit; color: var(--ink); }
+.menu-toggle { display: none; background: none; border: 1px solid var(--line-2); border-radius: 8px; padding: 8px 12px; font: inherit; color: var(--ink); }
 @media (max-width: 760px) {
   .menu-toggle { display: block; }
+  .site-header .wrap { gap: 10px; }
+  .lang-switch { margin-inline-start: auto; }
   .nav { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 24px 16px; }
   .nav.open { display: flex; }
   .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 1rem; }
@@ -253,8 +255,10 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); outline
 }
 
 /* Language switch */
-.lang-switch { display: inline-flex; gap: 8px; font-size: .9em; color: var(--ink-3, #666); }
-.lang-switch a { text-decoration: none; }
-.lang-switch [aria-current] { color: var(--ink); font-weight: 600; }
+.lang-switch { display: inline-flex; flex: none; padding: 3px; border: 1px solid var(--line-2); border-radius: 999px; background: #fff; }
+.lang-switch > * { display: block; min-width: 34px; padding: 5px 9px; border-radius: 999px; font-size: .75rem; font-weight: 600; letter-spacing: .06em; line-height: 1; text-align: center; color: var(--ink-2); text-decoration: none; }
+.lang-switch a:hover { background: #f1eee8; color: var(--ink); }
+.lang-switch a:focus-visible { outline: 2px solid var(--accent, #17423a); outline-offset: 1px; }
+.lang-switch [aria-current] { background: var(--ink); color: var(--bg); }
 /* Numbers, codes and IDs stay left-to-right inside right-to-left text */
 [dir="rtl"] .num, [dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }

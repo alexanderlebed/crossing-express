@@ -81,13 +81,13 @@ ${scripts.map((x) => `<script type="module" src="${x}"></script>`).join("\n")}
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="${P(lang, "/")}"><img src="/assets/img/logo-1x.webp" srcset="/assets/img/logo-1x.webp 1x, /assets/img/logo-2x.webp 2x" width="51" height="44" alt="">Crossing</a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">${u.menu}</button>
     <nav class="nav" id="site-nav" aria-label="Main">
         ${nav}
         <a href="${P(lang, "/case")}" data-if-case class="hidden">${u.my}</a>
-        <span class="lang-switch" aria-label="${esc(u.langs)}">${PAGE_LANGS(base).map((l) => l === lang ? `<span aria-current="true" lang="${l}">${l.toUpperCase()}</span>` : `<a href="${P(l, base)}" hreflang="${l}" lang="${l}" title="${esc(LOCALE_INFO[l].name)}">${l.toUpperCase()}</a>`).join(" ")}</span>
         <a class="btn" href="${P(lang, "/start")}">${u.start}</a>
     </nav>
+    <nav class="lang-switch" aria-label="${esc(u.langs)}">${PAGE_LANGS(base).map((l) => l === lang ? `<span aria-current="true" lang="${l}" title="${esc(LOCALE_INFO[l].name)}">${l.toUpperCase()}</span>` : `<a href="${P(l, base)}" hreflang="${l}" lang="${l}" title="${esc(LOCALE_INFO[l].name)}">${l.toUpperCase()}</a>`).join("")}</nav>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">${u.menu}</button>
   </div>
 </header>
 <main id="main">

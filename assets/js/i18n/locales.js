@@ -5,9 +5,10 @@
 //   dir:    "ltr" or "rtl" (Arabic, Hebrew, Persian…) — written to <html dir>
 //   review: "source" | "machine" (translated by AI, not yet checked by a person) | "reviewed" (checked by a named person)
 //   reviewer/reviewedOn: required when review === "reviewed"
+// The order of entries is the order of the language switcher in the header.
 export const LOCALE_INFO = {
-  en: { name: "English", intl: "en-GB", dir: "ltr", review: "source" },
   es: { name: "Español", intl: "es-ES", dir: "ltr", review: "machine" },
+  en: { name: "English", intl: "en-GB", dir: "ltr", review: "source" },
   ru: { name: "Русский", intl: "ru-RU", dir: "ltr", review: "machine" },
 };
 export const DEFAULT_LOCALE = "en";
